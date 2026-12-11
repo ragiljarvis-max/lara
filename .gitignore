@@ -29,6 +29,9 @@ V2rayNG/app/libs
 *.apk
 *.aar
 
+# Ignore generated gomobile sources jar (rebuilt by gomobile bind)
+liblara/lara-sources.jar
+
 # Ignore signing properties
 signing.properties
 

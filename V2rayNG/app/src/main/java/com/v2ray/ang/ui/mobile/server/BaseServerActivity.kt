@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -21,6 +22,7 @@ import androidx.compose.material3.DatePickerState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
@@ -63,6 +65,7 @@ import net.ragiljarvis.lara.util.Utils
 import net.ragiljarvis.lara.vm.ServerViewModel
 import kotlinx.coroutines.CoroutineScope
 import java.util.Calendar
+import java.util.Locale
 
 abstract class BaseServerActivity : BaseComponentActivity() {
 
@@ -195,6 +198,7 @@ abstract class BaseServerActivity : BaseComponentActivity() {
                     timeInMillis = expiryMillis ?: System.currentTimeMillis()
                 }
                 DatePickerState(
+                    locale = Locale.getDefault(),
                     initialSelectedDateMillis = cal.timeInMillis,
                     initialDisplayedMonthMillis = cal.timeInMillis
                 )

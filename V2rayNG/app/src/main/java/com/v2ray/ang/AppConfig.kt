@@ -185,6 +185,10 @@ object AppConfig {
     /** Ports and addresses for various services. */
     const val PORT_LOCAL_DNS = "10853"
     const val PORT_SOCKS = "10808"
+    // Local TCP listener of the DNSTT DNS-tunnel bridge (gomobile .aar). The Xray
+    // "socks" outbound for a DNSTT profile points here (destination is resolved
+    // server-side by the seller's dnstt-server -> SOCKS5 proxy).
+    const val PORT_DNSTT = "10850"
     const val WIREGUARD_LOCAL_ADDRESS_V4 = "172.16.0.2/32"
     const val WIREGUARD_LOCAL_ADDRESS_V6 = "2606:4700:110:8f81:d551:a0:532e:a2b3/128"
     const val WIREGUARD_LOCAL_MTU = "1420"
@@ -246,6 +250,7 @@ object AppConfig {
     const val HYSTERIA2 = "hysteria2://"
     const val MASQUE = "masque://"
     const val HY2 = "hy2://"
+    const val DNSTT = "dnstt://"
     const val V2RAYNFMTS = "v2rayn://"
 
     /** Give a good name to this, IDK*/

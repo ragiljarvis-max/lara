@@ -18,6 +18,7 @@ import net.ragiljarvis.lara.dto.ConnectionTestResult
 import net.ragiljarvis.lara.dto.OutboundTrafficStat
 import net.ragiljarvis.lara.dto.entities.ProfileItem
 import net.ragiljarvis.lara.enums.BrowserDialerMode
+import net.ragiljarvis.lara.enums.EConfigType
 import net.ragiljarvis.lara.extension.delay
 import net.ragiljarvis.lara.extension.isNotNullEmpty
 import net.ragiljarvis.lara.handler.MmkvManager
@@ -27,6 +28,7 @@ import net.ragiljarvis.lara.handler.SpeedtestManager
 import net.ragiljarvis.lara.helper.MessageHelper
 import net.ragiljarvis.lara.service.DialerNativeService
 import net.ragiljarvis.lara.service.DialerWebviewService
+import net.ragiljarvis.lara.service.DnsttBridgeManager
 import net.ragiljarvis.lara.service.NetworkMonitor
 import net.ragiljarvis.lara.util.LogUtil
 import net.ragiljarvis.lara.util.Utils
@@ -38,9 +40,9 @@ import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import libv2ray.CoreCallbackHandler
-import libv2ray.CoreController
-import libv2ray.ProcessFinder
+import lara.CoreCallbackHandler
+import lara.CoreController
+import lara.ProcessFinder
 import java.lang.ref.SoftReference
 import java.net.InetSocketAddress
 
@@ -153,6 +155,18 @@ object CoreServiceManager {
         if (dialerAddr.isNotNullEmpty()) {
             CoreNativeManager.reconcileBrowserDialer(dialerAddr)
         }
+
+        // DNSTT: the socks outbound dials the local DNS-tunnel bridge, so bring the
+        // bridge up before the core starts. Tear down any previous bridge first (e.g.
+        // a profile switch/reload), then start one only for a DNSTT profile.
+        // (Socket-protection for VPN mode isn't available: gomobile skips the func param.)
+        DnsttBridgeManager.stop()
+        if (config.configType == EConfigType.DNSTT) {
+            if (!DnsttBridgeManager.start(config)) {
+                error("DNSTT bridge failed to start")
+            }
+        }
+
         coreController.startLoop(result.content, tunFd)
 
         if (!isRunning()) {
@@ -213,6 +227,9 @@ object CoreServiceManager {
             browserDialer!!.stop()
             browserDialer = null
         }
+
+        // Stop the DNSTT DNS-tunnel bridge after the core is down.
+        DnsttBridgeManager.stop()
 
         MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_STOP_SUCCESS, "")
         NotificationManager.cancelNotification()

@@ -30,7 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.ragiljarvis.lara.R
-import net.ragiljarvis.lara.dto.GroupMapItem
+import net.ragiljarvis.lara.dto.UserGroupItem
 import net.ragiljarvis.lara.ui.tv.compose.dpadFocusOutline
 import net.ragiljarvis.lara.ui.tv.compose.dpadOrderedFocusNavigation
 import net.ragiljarvis.lara.ui.tv.compose.dpadVerticalFocusNavigation
@@ -38,7 +38,7 @@ import net.ragiljarvis.lara.vm.MainViewModel
 
 @Composable
 internal fun TvGroupTabBar(
-    groups: List<GroupMapItem>,
+    groups: List<UserGroupItem>,
     mainViewModel: MainViewModel,
     selectedIndex: Int,
     listState: LazyListState,
@@ -88,11 +88,11 @@ internal fun TvGroupTabBar(
 
 @Composable
 private fun TvGroupTabItem(
-    group: GroupMapItem, count: Int, selected: Boolean,
+    group: UserGroupItem, count: Int, selected: Boolean,
     modifier: Modifier = Modifier, onClick: () -> Unit
 ) {
     val text = if (group.id.isEmpty()) stringResource(R.string.filter_config_all)
-    else "${group.remarks} (${count})"
+    else "${group.name} (${count})"
 
     val indicatorColor = if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outlineVariant
     Box(Modifier

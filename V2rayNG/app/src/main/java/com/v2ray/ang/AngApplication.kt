@@ -23,6 +23,9 @@ class AngApplication : Application() {
         // AppCompat reads the system locale from this context on Android 12 and earlier.
         super.attachBaseContext(base)
         application = this
+        // Install the crash logger as early as possible (earlier than onCreate) so even a
+        // very-early launch-time force-close is captured to a .txt file (no adb needed).
+        CrashHandler.install(this)
     }
 
     private val workManagerConfiguration: Configuration = Configuration.Builder()

@@ -95,6 +95,10 @@
     <string name="server_lab_security3">security</string>
     <string name="server_lab_id4">Password (optional)</string>
     <string name="server_lab_security4">User (optional)</string>
+    <string name="server_lab_dnstt_dns">DNS resolver</string>
+    <string name="server_lab_dnstt_ns">Tunnel domain (ns)</string>
+    <string name="server_lab_dnstt_pbk">Public key</string>
+    <string name="menu_item_import_config_manually_dnstt">DNSTT</string>
     <string name="server_lab_encryption">encryption</string>
     <string name="server_lab_flow">flow</string>
     <string name="server_lab_public_key">PublicKey</string>

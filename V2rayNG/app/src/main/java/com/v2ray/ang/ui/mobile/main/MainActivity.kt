@@ -32,6 +32,7 @@ import net.ragiljarvis.lara.ui.mobile.main.component.MainDestination
 import net.ragiljarvis.lara.ui.mobile.main.component.MainScreen
 import net.ragiljarvis.lara.ui.mobile.server.ProfileEditorResult
 import net.ragiljarvis.lara.ui.mobile.server.ServerCustomConfigActivity
+import net.ragiljarvis.lara.ui.mobile.server.ServerDnsttActivity
 import net.ragiljarvis.lara.ui.mobile.server.ServerGroupActivity
 import net.ragiljarvis.lara.ui.mobile.server.ServerHttpActivity
 import net.ragiljarvis.lara.ui.mobile.server.ServerHysteria2Activity
@@ -211,6 +212,7 @@ open class MainActivity : HelperBaseComponentActivity() {
             EConfigType.WIREGUARD.value -> Intent(this, ServerWireguardActivity::class.java)
             EConfigType.HYSTERIA2.value -> Intent(this, ServerHysteria2Activity::class.java)
             EConfigType.MASQUE.value -> Intent(this, ServerMasqueActivity::class.java)
+            EConfigType.DNSTT.value -> Intent(this, ServerDnsttActivity::class.java)
             else -> Intent(this, ServerHttpActivity::class.java).apply {
                 putExtra("createConfigType", createConfigType)
             }
@@ -255,6 +257,7 @@ open class MainActivity : HelperBaseComponentActivity() {
             EConfigType.WIREGUARD -> ServerWireguardActivity::class.java
             EConfigType.HYSTERIA2 -> ServerHysteria2Activity::class.java
             EConfigType.MASQUE -> ServerMasqueActivity::class.java
+            EConfigType.DNSTT -> ServerDnsttActivity::class.java
             else -> ServerHttpActivity::class.java
         }
         val intent = Intent(this, activityClass).apply {

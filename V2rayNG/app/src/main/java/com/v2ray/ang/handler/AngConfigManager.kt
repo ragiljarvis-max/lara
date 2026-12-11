@@ -15,6 +15,7 @@ import net.ragiljarvis.lara.enums.EConfigType
 import net.ragiljarvis.lara.extension.isNotNullEmpty
 import net.ragiljarvis.lara.fmt.CustomFmt
 import net.ragiljarvis.lara.fmt.CustomOutboundFmt
+import net.ragiljarvis.lara.fmt.DnsttFmt
 import net.ragiljarvis.lara.fmt.Hysteria2Fmt
 import net.ragiljarvis.lara.fmt.MasqueFmt
 import net.ragiljarvis.lara.fmt.ShadowsocksFmt
@@ -53,6 +54,7 @@ object AngConfigManager {
             EConfigType.HYSTERIA2.protocolScheme to Hysteria2Fmt::parse,
             EConfigType.MASQUE.protocolScheme to MasqueFmt::parse,
             AppConfig.HY2 to Hysteria2Fmt::parse,
+            EConfigType.DNSTT.protocolScheme to DnsttFmt::parse,
         )
     }
 
@@ -169,6 +171,7 @@ object AngConfigManager {
                 EConfigType.WIREGUARD -> WireguardFmt.toUri(config)
                 EConfigType.HYSTERIA2 -> Hysteria2Fmt.toUri(config)
                 EConfigType.MASQUE -> MasqueFmt.toUri(config)
+                EConfigType.DNSTT -> DnsttFmt.toUri(config)
                 else -> {}
             }
         } catch (e: Exception) {

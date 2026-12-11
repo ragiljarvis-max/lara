@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import net.ragiljarvis.lara.dto.GroupMapItem
+import net.ragiljarvis.lara.dto.UserGroupItem
 import net.ragiljarvis.lara.ui.mobile.compose.AppDivider
 import net.ragiljarvis.lara.ui.mobile.main.MainAction
 import net.ragiljarvis.lara.ui.mobile.main.MainUiState
@@ -71,7 +71,7 @@ internal fun focusAfterProfileRemoval(keys: List<String>, guid: String): String?
 
 @Composable
 internal fun TvProfileGroup(
-    group: GroupMapItem,
+    group: UserGroupItem,
     mainViewModel: MainViewModel,
     uiState: MainUiState,
     scroll: TvProfileScrollState,

@@ -64,6 +64,7 @@ import net.ragiljarvis.lara.vm.MainViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import sh.calvin.reorderable.ReorderableItem
+import sh.calvin.reorderable.ReorderableLazyListState
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
 @Composable
@@ -443,7 +444,7 @@ private fun GroupSectionList(
         val cardItemIndex = targetHeaderIndex + 1 + cardIndex / perRow
         val offset = if (cardItemIndex == 0) 0 else -listState.layoutInfo.viewportSize.height / 3
         listState.scrollToItem(cardItemIndex, offset)
-        onAction(MainAction.LocateHandled(target))
+        mainViewModel.onAction(MainAction.LocateHandled(target))
     }
 
     LazyColumn(
@@ -454,7 +455,7 @@ private fun GroupSectionList(
         stickyHeader(key = "protocol-filter") {
             ProtocolFilterRow(
                 selected = protocolFilter,
-                onSelect = { onAction(MainAction.FilterProtocol(it)) },
+                onSelect = { mainViewModel.onAction(MainAction.FilterProtocol(it)) },
             )
         }
         groups.filter { it.depth == 0 }.forEach { root ->
@@ -496,9 +497,10 @@ private fun sectionKey(groupId: String, serverGuid: String) = "$groupId|$serverG
  * any child groups recursively. Cards stay directly under their own header at every depth so they
  * are never hidden behind nested headers.
  *
- * Inline + generic so the reorderable-state type is inferred at the call site.
+ * Non-inline (it recurses into child groups) and takes the reorderable state as a
+ * concrete ReorderableLazyListState? so ReorderableItem accepts it directly.
  */
-private inline fun <T> androidx.compose.foundation.lazy.LazyListScope.groupSection(
+private fun androidx.compose.foundation.lazy.LazyListScope.groupSection(
     group: UserGroupItem,
     groups: List<UserGroupItem>,
     groupStates: Map<String, ServerGroupUiState>,
@@ -506,7 +508,7 @@ private inline fun <T> androidx.compose.foundation.lazy.LazyListScope.groupSecti
     doubleColumnDisplay: Boolean,
     selectedGuid: String?,
     canReorder: Boolean,
-    reorderState: T?,
+    reorderState: ReorderableLazyListState?,
     actions: ServerRowActions,
     onSelectServer: (String) -> Unit,
     onToggleCollapsed: (String) -> Unit,
@@ -559,17 +561,14 @@ private inline fun <T> androidx.compose.foundation.lazy.LazyListScope.groupSecti
             val key = sectionKey(group.id, row.guid)
             if (canReorder && reorderState != null && group.id != AppConfig.DEFAULT_GROUP_ID) {
                 item(key = key, contentType = "server-row") {
-                    ReorderableItem(reorderState, key = key) { isDragging ->
-                        val itemScope = this
+                    ReorderableItem(reorderState, key = key) { _ ->
                         Column {
-                            ReorderableListItem(scope = itemScope, isDragging = isDragging) {
-                                ServerListItem(
-                                    row = row,
-                                    isSelected = row.guid == selectedGuid,
-                                    doubleColumnDisplay = false,
-                                    actions = actions,
-                                )
-                            }
+                            ServerListItem(
+                                row = row,
+                                isSelected = row.guid == selectedGuid,
+                                doubleColumnDisplay = false,
+                                actions = actions,
+                            )
                             ItemDivider()
                         }
                     }
@@ -623,7 +622,9 @@ private fun ProtocolFilterRow(
         LazyRow(
             modifier = Modifier
                 .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
+                // NOTE: LazyRow is already horizontally scrollable. Wrapping it in
+                // .horizontalScroll() imposes unbounded (infinite) max-width constraints,
+                // which crashes with IllegalStateException. Do NOT add horizontalScroll here.
                 .padding(horizontal = 8.dp, vertical = 4.dp),
         ) {
             items(ProtocolFilterOption.entries.size) { index ->

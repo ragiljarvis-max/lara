@@ -23,8 +23,8 @@ android {
         applicationId = "net.ragiljarvis.lara"
         minSdk = 24
         targetSdk = 37
-        versionCode = 766
-        versionName = "2.5.0"
+        versionCode = 768
+        versionName = "2.6.1"
 
         // arm64-v8a is the only shipped ABI: single split, no universal APK.
         splits {
@@ -137,7 +137,7 @@ androidComponents {
             val abi = output.filters.firstOrNull { it.filterType == FilterConfiguration.FilterType.ABI }
                 ?.identifier ?: "universal"
             output.outputFileName.set(output.versionName.map { versionName ->
-                "v2rayNG_${versionName}${distributionSuffix}_${abi}.apk"
+                "lara_${versionName}${distributionSuffix}_${abi}.apk"
             })
 
             val abiVersionCode = abiVersionCodes[abi] ?: return@forEach

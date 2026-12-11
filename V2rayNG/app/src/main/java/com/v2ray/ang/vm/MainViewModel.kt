@@ -1200,30 +1200,30 @@ class MainViewModel(
      */
     fun testGroupRealPing(groupId: String) {
         if (testRequests.isTesting) return
-        val servers = loadGroupSuspend(groupId)
-        if (servers.isEmpty()) return
-        val serverGuids = servers.map { it.guid }
-        mutableServerGroupState(groupId).update { current ->
-            current.copy(
-                servers = current.servers.map { it.copy(testDelayMillis = 0L) },
-                rows = current.rows.map { it.copy(testDelayMillis = 0L) },
-            )
-        }
-        val request = testRequests.beginBulk(groupId)
-        val message = TestServiceMessage(
-            key = AppConfig.MSG_MEASURE_CONFIG_START,
-            subscriptionId = groupId,
-            serverGuids = serverGuids,
-            onlyTcp = false
-        )
-        _uiState.update {
-            it.copy(
-                selectedGroupId = groupId,
-                isTesting = true,
-                status = MainStatus.Testing
-            )
-        }
         bulkTestJob = viewModelScope.launch {
+            val servers = loadGroupSuspend(groupId)
+            if (servers.isEmpty()) return@launch
+            val serverGuids = servers.map { it.guid }
+            mutableServerGroupState(groupId).update { current ->
+                current.copy(
+                    servers = current.servers.map { it.copy(testDelayMillis = 0L) },
+                    rows = current.rows.map { it.copy(testDelayMillis = 0L) },
+                )
+            }
+            val request = testRequests.beginBulk(groupId)
+            val message = TestServiceMessage(
+                key = AppConfig.MSG_MEASURE_CONFIG_START,
+                subscriptionId = groupId,
+                serverGuids = serverGuids,
+                onlyTcp = false
+            )
+            _uiState.update {
+                it.copy(
+                    selectedGroupId = groupId,
+                    isTesting = true,
+                    status = MainStatus.Testing
+                )
+            }
             withContext(ioDispatcher) {
                 clearAllTestDelayResults(serverGuids)
             }
@@ -1440,6 +1440,7 @@ class MainViewModel(
 
     private companion object {
         const val SEARCH_QUERY_KEY = "main_search_query"
+        const val SEARCH_DEBOUNCE_MILLIS = 300L
         const val TEST_RESULT_FLUSH_INTERVAL_MS = 500L
     }
 }

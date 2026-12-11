@@ -5,9 +5,9 @@ import net.ragiljarvis.lara.AppConfig
 import net.ragiljarvis.lara.util.LogUtil
 import net.ragiljarvis.lara.util.Utils
 import go.Seq
-import libv2ray.CoreCallbackHandler
-import libv2ray.CoreController
-import libv2ray.Libv2ray
+import lara.CoreCallbackHandler
+import lara.CoreController
+import lara.Lara
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -31,7 +31,7 @@ object CoreNativeManager {
                 Seq.setContext(context?.applicationContext)
                 val assetPath = Utils.userAssetPath(context)
                 val deviceId = Utils.getDeviceIdForXUDPBaseKey()
-                Libv2ray.initCoreEnv(assetPath, deviceId)
+                Lara.initCoreEnv(assetPath, deviceId)
                 LogUtil.i(AppConfig.TAG, "V2Ray core environment initialized successfully")
             } catch (e: Exception) {
                 LogUtil.e(AppConfig.TAG, "Failed to initialize V2Ray core environment", e)
@@ -45,7 +45,7 @@ object CoreNativeManager {
 
     fun reconcileBrowserDialer(dialerAddr: String) {
         try {
-            Libv2ray.reconcileBrowserDialer(dialerAddr)
+            Lara.reconcileBrowserDialer(dialerAddr)
             LogUtil.i(AppConfig.TAG, "Browser dialer reconciled successfully with address: $dialerAddr")
         } catch (e: Exception) {
             LogUtil.e(AppConfig.TAG, "Failed to reconcile browser dialer with address: $dialerAddr", e)
@@ -60,7 +60,7 @@ object CoreNativeManager {
      */
     fun getLibVersion(): String {
         return try {
-            Libv2ray.checkVersionX()
+            Lara.checkVersionX()
         } catch (e: Exception) {
             LogUtil.e(AppConfig.TAG, "Failed to check V2Ray version", e)
             "Unknown"
@@ -76,7 +76,7 @@ object CoreNativeManager {
      */
     fun measureOutboundDelay(config: String, testUrl: String): Long {
         return try {
-            Libv2ray.measureOutboundDelay(config, testUrl)
+            Lara.measureOutboundDelay(config, testUrl)
         } catch (e: Exception) {
             LogUtil.e(AppConfig.TAG, "Failed to measure outbound delay", e)
             -1L
@@ -91,7 +91,7 @@ object CoreNativeManager {
      */
     fun newCoreController(handler: CoreCallbackHandler): CoreController {
         return try {
-            Libv2ray.newCoreController(handler)
+            Lara.newCoreController(handler)
         } catch (e: Exception) {
             LogUtil.e(AppConfig.TAG, "Failed to create core controller", e)
             throw e

@@ -33,6 +33,7 @@ object CoreOutboundBuilder {
             EConfigType.HYSTERIA2 -> toOutboundHysteria2(profileItem)
             EConfigType.MASQUE -> toOutboundMasque(profileItem)
             EConfigType.HTTP -> toOutboundHttp(profileItem)
+            EConfigType.DNSTT -> toOutboundDnstt(profileItem)
             else -> null
         }
 
@@ -228,6 +229,28 @@ object CoreOutboundBuilder {
             }
         }
 
+        return outboundBean
+    }
+
+    /**
+     * DNSTT rides on a local TCP bridge (gomobile .aar) that pipes connections
+     * through the DNS tunnel to the seller's dnstt-server, which resolves the
+     * destination via its own server-side SOCKS5 proxy. So the Xray outbound is a
+     * plain "socks" outbound pointing at the bridge listener on loopback, carrying
+     * the optional server-side SOCKS5 credentials. The bridge must already be
+     * running when this outbound is dialed (see DnsttBridgeManager).
+     */
+    private fun toOutboundDnstt(profileItem: ProfileItem): OutboundBean? {
+        val outboundBean = createInitOutbound(EConfigType.SOCKS) ?: return null
+        outboundBean.settings?.let { settings ->
+            settings.address = AppConfig.LOOPBACK
+            settings.port = AppConfig.PORT_DNSTT.toInt()
+            settings.level = AppConfig.DEFAULT_LEVEL
+            if (profileItem.username.isNotNullEmpty()) {
+                settings.user = profileItem.username.orEmpty()
+                settings.pass = profileItem.password.orEmpty()
+            }
+        }
         return outboundBean
     }
 

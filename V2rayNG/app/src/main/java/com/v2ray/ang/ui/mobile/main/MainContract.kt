@@ -24,6 +24,7 @@ enum class ProtocolFilterOption(val matches: (EConfigType) -> Boolean) {
     HTTP({ it == EConfigType.HTTP }),
     SOCKS({ it == EConfigType.SOCKS }),
     MASQUE({ it == EConfigType.MASQUE }),
+    DNSTT({ it == EConfigType.DNSTT }),
     Other({ it in COMPLEX_CONFIG_TYPES });
 
     companion object {

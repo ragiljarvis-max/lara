@@ -9,7 +9,7 @@ import net.ragiljarvis.lara.util.HttpUtil
 import net.ragiljarvis.lara.util.JsonUtil
 import net.ragiljarvis.lara.util.LogUtil
 import net.ragiljarvis.lara.util.Utils
-import libv2ray.Libv2ray
+import lara.Lara
 
 object CertificateFingerprintManager {
     private const val TIMEOUT_MS = 5000L
@@ -21,9 +21,9 @@ object CertificateFingerprintManager {
         val useQuic = profile.configType == EConfigType.HYSTERIA2 ||
                 (profile.configType == EConfigType.MASQUE && ("h2" !in alpn || "h3" in alpn))
         val result = if (useQuic) {
-            fetch("quic", request) { Libv2ray.fetchQuicCertSha256(it) }
+            fetch("quic", request) { Lara.fetchQuicCertSha256(it) }
         } else {
-            fetch("tls", request) { Libv2ray.fetchTlsCertSha256(it) }
+            fetch("tls", request) { Lara.fetchTlsCertSha256(it) }
         }
 
         return result

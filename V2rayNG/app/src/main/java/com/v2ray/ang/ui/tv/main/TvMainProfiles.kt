@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.ragiljarvis.lara.R
-import net.ragiljarvis.lara.dto.GroupMapItem
+import net.ragiljarvis.lara.dto.UserGroupItem
 import net.ragiljarvis.lara.dto.LocateTarget
 import net.ragiljarvis.lara.ui.mobile.compose.colorConfigType
 import net.ragiljarvis.lara.ui.mobile.compose.colorFabActive
@@ -76,7 +76,7 @@ internal fun rememberTvProfileScrollState(): TvProfileScrollState {
 
 @Composable
 internal fun TvProfileGroupLayout(
-    group: GroupMapItem,
+    group: UserGroupItem,
     contentPadding: PaddingValues,
     onAction: (MainAction) -> Unit,
     headerModifier: Modifier,
@@ -91,7 +91,7 @@ internal fun TvProfileGroupLayout(
 /** Shares lazy list/grid mechanics and touch dragging, without owning a focus graph. */
 @Composable
 internal fun TvProfileCollection(
-    group: GroupMapItem,
+    group: UserGroupItem,
     groupState: ServerGroupUiState,
     uiState: MainUiState,
     scroll: TvProfileScrollState,
