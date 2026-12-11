@@ -1,13 +1,13 @@
-package com.v2ray.ang.vm
+package net.ragiljarvis.lara.vm
 
 import android.app.Application
 import androidx.lifecycle.viewModelScope
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.RulesetItem
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.SettingsManager
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.RulesetItem
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.SettingsManager
+import net.ragiljarvis.lara.util.LogUtil
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

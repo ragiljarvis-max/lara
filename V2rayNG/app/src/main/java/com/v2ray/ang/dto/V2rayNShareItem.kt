@@ -1,9 +1,9 @@
-package com.v2ray.ang.dto
+package net.ragiljarvis.lara.dto
 
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.enums.BalancerStrategyType
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.enums.NetworkType
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.BalancerStrategyType
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.enums.NetworkType
 
 @Suppress("PropertyName")
 data class V2rayNShareItem(

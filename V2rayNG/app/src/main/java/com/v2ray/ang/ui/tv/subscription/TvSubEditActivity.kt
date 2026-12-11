@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.subscription
+package net.ragiljarvis.lara.ui.tv.subscription
 
 import android.content.Context
 import android.content.Intent
@@ -14,12 +14,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.SubscriptionItem
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.vm.SubEditViewModel
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.SubscriptionItem
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.vm.SubEditViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

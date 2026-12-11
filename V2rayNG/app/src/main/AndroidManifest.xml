@@ -251,9 +251,6 @@
         <activity
             android:name=".ui.mobile.AboutActivity"
             android:exported="false" />
-        <activity
-            android:name=".ui.TranslatorsActivity"
-            android:exported="false" />
 
         <service
             android:name=".service.CoreVpnService"

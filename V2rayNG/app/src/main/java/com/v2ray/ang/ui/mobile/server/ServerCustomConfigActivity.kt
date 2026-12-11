@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile.server
+package net.ragiljarvis.lara.ui.mobile.server
 
 import android.os.Bundle
 import android.view.WindowManager.LayoutParams
@@ -58,24 +58,24 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.extension.toast
-import com.v2ray.ang.extension.toastSuccess
-import com.v2ray.ang.fmt.CustomFmt
-import com.v2ray.ang.fmt.CustomOutboundFmt
-import com.v2ray.ang.handler.AngConfigManager
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
-import com.v2ray.ang.ui.mobile.compose.FormTextField
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
-import com.v2ray.ang.ui.mobile.compose.horizontalScrollbar
-import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.extension.toast
+import net.ragiljarvis.lara.extension.toastSuccess
+import net.ragiljarvis.lara.fmt.CustomFmt
+import net.ragiljarvis.lara.fmt.CustomOutboundFmt
+import net.ragiljarvis.lara.handler.AngConfigManager
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.compose.AppTopBar
+import net.ragiljarvis.lara.ui.mobile.compose.DeleteConfirmDialog
+import net.ragiljarvis.lara.ui.mobile.compose.FormTextField
+import net.ragiljarvis.lara.ui.mobile.compose.NavigationBarsSpacer
+import net.ragiljarvis.lara.ui.mobile.compose.horizontalScrollbar
+import net.ragiljarvis.lara.ui.mobile.compose.verticalScrollbar
+import net.ragiljarvis.lara.util.LogUtil
 import kotlinx.coroutines.flow.collectLatest
 
 class ServerCustomConfigActivity : BaseComponentActivity() {

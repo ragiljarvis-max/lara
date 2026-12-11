@@ -1,8 +1,8 @@
-package com.v2ray.ang.dto
+package net.ragiljarvis.lara.dto
 
 import android.content.Context
-import com.v2ray.ang.dto.entities.ProfileEntry
-import com.v2ray.ang.enums.CoreResolvedType
+import net.ragiljarvis.lara.dto.entities.ProfileEntry
+import net.ragiljarvis.lara.enums.CoreResolvedType
 
 data class CoreConfigContext(
     val context: Context,

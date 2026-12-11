@@ -1,14 +1,14 @@
-package com.v2ray.ang.receiver
+package net.ragiljarvis.lara.receiver
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.UserManager
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.core.LauncherManager
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.SubscriptionUpdater
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.core.LauncherManager
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.SubscriptionUpdater
+import net.ragiljarvis.lara.util.LogUtil
 
 class BootReceiver : BroadcastReceiver() {
     /**

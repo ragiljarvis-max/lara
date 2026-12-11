@@ -1,15 +1,15 @@
-package com.v2ray.ang.service
+package net.ragiljarvis.lara.service
 
 import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.os.IBinder
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.contracts.ServiceControl
-import com.v2ray.ang.core.CoreServiceManager
-import com.v2ray.ang.handler.AppLocaleManager
-import com.v2ray.ang.handler.NotificationManager
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.contracts.ServiceControl
+import net.ragiljarvis.lara.core.CoreServiceManager
+import net.ragiljarvis.lara.handler.AppLocaleManager
+import net.ragiljarvis.lara.handler.NotificationManager
+import net.ragiljarvis.lara.util.LogUtil
 import java.lang.ref.SoftReference
 
 class CoreProxyOnlyService : Service(), ServiceControl {

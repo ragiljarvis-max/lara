@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile.server
+package net.ragiljarvis.lara.ui.mobile.server
 
 import android.os.Bundle
 import androidx.compose.foundation.clickable
@@ -37,25 +37,25 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.v2ray.ang.AppConfig.BUILTIN_OUTBOUND_TAGS
-import com.v2ray.ang.AppConfig.TAG_PROXY
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.enums.BalancerStrategyType
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.extension.isNotNullEmpty
-import com.v2ray.ang.extension.toast
-import com.v2ray.ang.extension.toastSuccess
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.SettingsManager
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
-import com.v2ray.ang.ui.mobile.compose.FormDropdownField
-import com.v2ray.ang.ui.mobile.compose.FormTextField
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
-import com.v2ray.ang.ui.mobile.compose.ServerSelectListDialog
-import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
+import net.ragiljarvis.lara.AppConfig.BUILTIN_OUTBOUND_TAGS
+import net.ragiljarvis.lara.AppConfig.TAG_PROXY
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.BalancerStrategyType
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.extension.isNotNullEmpty
+import net.ragiljarvis.lara.extension.toast
+import net.ragiljarvis.lara.extension.toastSuccess
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.SettingsManager
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.compose.AppTopBar
+import net.ragiljarvis.lara.ui.mobile.compose.DeleteConfirmDialog
+import net.ragiljarvis.lara.ui.mobile.compose.FormDropdownField
+import net.ragiljarvis.lara.ui.mobile.compose.FormTextField
+import net.ragiljarvis.lara.ui.mobile.compose.NavigationBarsSpacer
+import net.ragiljarvis.lara.ui.mobile.compose.ServerSelectListDialog
+import net.ragiljarvis.lara.ui.mobile.compose.SettingsSwitchItem
 
 class ServerGroupActivity : BaseComponentActivity() {
 

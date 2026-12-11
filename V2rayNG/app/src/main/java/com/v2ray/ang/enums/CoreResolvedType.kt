@@ -1,4 +1,4 @@
-package com.v2ray.ang.enums
+package net.ragiljarvis.lara.enums
 
 /** Runtime type used during config assembly only. */
 enum class CoreResolvedType {

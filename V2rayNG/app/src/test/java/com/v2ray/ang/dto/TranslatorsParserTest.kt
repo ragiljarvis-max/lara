@@ -1,4 +1,4 @@
-package com.v2ray.ang.dto
+package net.ragiljarvis.lara.dto
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test

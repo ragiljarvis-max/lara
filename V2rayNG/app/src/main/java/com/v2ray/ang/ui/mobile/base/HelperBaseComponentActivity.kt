@@ -1,11 +1,11 @@
-package com.v2ray.ang.ui.mobile.base
+package net.ragiljarvis.lara.ui.mobile.base
 
 import android.net.Uri
 import android.os.Bundle
-import com.v2ray.ang.enums.PermissionType
-import com.v2ray.ang.helper.FileChooserHelper
-import com.v2ray.ang.helper.PermissionHelper
-import com.v2ray.ang.helper.QRCodeScannerHelper
+import net.ragiljarvis.lara.enums.PermissionType
+import net.ragiljarvis.lara.helper.FileChooserHelper
+import net.ragiljarvis.lara.helper.PermissionHelper
+import net.ragiljarvis.lara.helper.QRCodeScannerHelper
 
 /**
  * HelperBaseComponentActivity extends BaseComponentActivity and provides additional helpers for

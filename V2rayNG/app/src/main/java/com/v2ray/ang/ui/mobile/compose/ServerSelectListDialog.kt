@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile.compose
+package net.ragiljarvis.lara.ui.mobile.compose
 
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import androidx.compose.foundation.clickable
@@ -46,7 +46,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.v2ray.ang.R
+import net.ragiljarvis.lara.R
 
 /**
  * Dialog for selecting a server/profile remark with search filter functionality.

@@ -1,28 +1,28 @@
-package com.v2ray.ang.core
+package net.ragiljarvis.lara.core
 
 import android.content.Context
 import android.text.TextUtils
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.dto.ConfigResult
-import com.v2ray.ang.dto.CoreConfigContext
-import com.v2ray.ang.dto.V2rayConfig
-import com.v2ray.ang.dto.entities.ProfileEntry
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.dto.entities.RulesetItem
-import com.v2ray.ang.enums.BalancerStrategyType
-import com.v2ray.ang.enums.CoreResolvedType
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.enums.NetworkType
-import com.v2ray.ang.extension.isNotNullEmpty
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.SettingsManager
-import com.v2ray.ang.util.HttpUtil
-import com.v2ray.ang.util.JsonUtil
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.util.PackageUidResolver
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.dto.ConfigResult
+import net.ragiljarvis.lara.dto.CoreConfigContext
+import net.ragiljarvis.lara.dto.V2rayConfig
+import net.ragiljarvis.lara.dto.entities.ProfileEntry
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.dto.entities.RulesetItem
+import net.ragiljarvis.lara.enums.BalancerStrategyType
+import net.ragiljarvis.lara.enums.CoreResolvedType
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.enums.NetworkType
+import net.ragiljarvis.lara.extension.isNotNullEmpty
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.SettingsManager
+import net.ragiljarvis.lara.util.HttpUtil
+import net.ragiljarvis.lara.util.JsonUtil
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.util.PackageUidResolver
+import net.ragiljarvis.lara.util.Utils
 
 object CoreConfigManager {
     private var initConfigCache: String? = null

@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile.main.component
+package net.ragiljarvis.lara.ui.mobile.main.component
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -45,11 +45,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.compose.colorFabActive
-import com.v2ray.ang.ui.mobile.compose.colorFabInactiveDark
-import com.v2ray.ang.ui.mobile.compose.colorFabInactiveLight
-import com.v2ray.ang.ui.mobile.main.MainAction
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.ui.mobile.compose.colorFabActive
+import net.ragiljarvis.lara.ui.mobile.compose.colorFabInactiveDark
+import net.ragiljarvis.lara.ui.mobile.compose.colorFabInactiveLight
+import net.ragiljarvis.lara.ui.mobile.main.MainAction
 import kotlinx.coroutines.launch
 
 private val KNOB_SIZE = 56.dp

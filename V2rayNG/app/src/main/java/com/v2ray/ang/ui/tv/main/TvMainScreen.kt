@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.main
+package net.ragiljarvis.lara.ui.tv.main
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
@@ -29,14 +29,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.main.MainAction
-import com.v2ray.ang.ui.mobile.main.MainStatus
-import com.v2ray.ang.ui.mobile.main.component.MainDestination
-import com.v2ray.ang.ui.tv.compose.rememberDpadFocusTargets
-import com.v2ray.ang.ui.tv.compose.rememberLazyDpadFocus
-import com.v2ray.ang.ui.tv.compose.requestFocusWhenReady
-import com.v2ray.ang.vm.MainViewModel
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.ui.mobile.main.MainAction
+import net.ragiljarvis.lara.ui.mobile.main.MainStatus
+import net.ragiljarvis.lara.ui.mobile.main.component.MainDestination
+import net.ragiljarvis.lara.ui.tv.compose.rememberDpadFocusTargets
+import net.ragiljarvis.lara.ui.tv.compose.rememberLazyDpadFocus
+import net.ragiljarvis.lara.ui.tv.compose.requestFocusWhenReady
+import net.ragiljarvis.lara.vm.MainViewModel
 import kotlinx.coroutines.flow.first
 import androidx.tv.material3.DrawerValue as TvDrawerValue
 import androidx.tv.material3.rememberDrawerState as rememberTvDrawerState

@@ -1,18 +1,18 @@
-package com.v2ray.ang.core
+package net.ragiljarvis.lara.core
 
 import android.content.Context
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.dto.CoreConfigContext
-import com.v2ray.ang.dto.entities.ProfileEntry
-import com.v2ray.ang.enums.BalancerStrategyType
-import com.v2ray.ang.enums.CoreResolvedType
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.extension.isComplexType
-import com.v2ray.ang.extension.isNotNullEmpty
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.SettingsManager
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.dto.CoreConfigContext
+import net.ragiljarvis.lara.dto.entities.ProfileEntry
+import net.ragiljarvis.lara.enums.BalancerStrategyType
+import net.ragiljarvis.lara.enums.CoreResolvedType
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.extension.isComplexType
+import net.ragiljarvis.lara.extension.isNotNullEmpty
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.SettingsManager
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.util.Utils
 
 /**
  * Build runtime context from the selected profile.

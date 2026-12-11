@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.settings
+package net.ragiljarvis.lara.ui.tv.settings
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
@@ -32,9 +32,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
-import com.v2ray.ang.R
-import com.v2ray.ang.ui.tv.compose.dpadFocusOutline
-import com.v2ray.ang.ui.tv.compose.requestFocusWhenReady
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.ui.tv.compose.dpadFocusOutline
+import net.ragiljarvis.lara.ui.tv.compose.requestFocusWhenReady
 
 internal class TvSettingsRows(private val back: FocusRequester, private val onRowFocused: (Int?) -> Unit) {
     private val restorableRows = mutableMapOf<Int, FocusRequester>()
@@ -91,7 +91,7 @@ internal class TvSettingsRows(private val back: FocusRequester, private val onRo
     ) {
         val title = stringResource(titleRes)
         // These two choices can recreate the activity.
-        val focusKey = titleRes.takeIf { it == R.string.title_language || it == R.string.title_pref_ui_mode_night }
+        val focusKey = titleRes.takeIf { it == R.string.title_pref_ui_mode_night }
         val options = remember(entries, values) { entries.zip(values) }
         val selected = options.find { it.second == selectedValue } ?: options.firstOrNull()
         DialogRow(title, selected?.first, enabled, focusKey) { close ->

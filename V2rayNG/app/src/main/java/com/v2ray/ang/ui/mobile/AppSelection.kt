@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile
+package net.ragiljarvis.lara.ui.mobile
 
 /**
  * Pure selection operations shared by application-list screens.

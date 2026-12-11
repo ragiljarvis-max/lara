@@ -1,8 +1,9 @@
-package com.v2ray.ang.ui.mobile.server
+package net.ragiljarvis.lara.ui.mobile.server
 
 import android.os.Bundle
 import android.view.WindowManager.LayoutParams
 import androidx.activity.viewModels
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -14,43 +15,54 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DatePickerState
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.v2ray.ang.AppConfig.REALITY
-import com.v2ray.ang.AppConfig.TLS
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.enums.NetworkType
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
-import com.v2ray.ang.ui.mobile.compose.FormDropdownField
-import com.v2ray.ang.ui.mobile.compose.FormTextField
-import com.v2ray.ang.ui.mobile.compose.LocalEditorFocus
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
-import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
-import com.v2ray.ang.ui.mobile.compose.rememberEditorFocus
-import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
-import com.v2ray.ang.ui.mobile.server.ProfileEditorResult.finishDeleted
-import com.v2ray.ang.ui.mobile.server.ProfileEditorResult.finishSaved
-import com.v2ray.ang.vm.ServerViewModel
+import net.ragiljarvis.lara.AppConfig.REALITY
+import net.ragiljarvis.lara.AppConfig.TLS
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.enums.NetworkType
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.compose.AppTopBar
+import net.ragiljarvis.lara.ui.mobile.compose.DeleteConfirmDialog
+import net.ragiljarvis.lara.ui.mobile.compose.FormDropdownField
+import net.ragiljarvis.lara.ui.mobile.compose.FormTextField
+import net.ragiljarvis.lara.ui.mobile.compose.LocalEditorFocus
+import net.ragiljarvis.lara.ui.mobile.compose.NavigationBarsSpacer
+import net.ragiljarvis.lara.ui.mobile.compose.SettingsSwitchItem
+import net.ragiljarvis.lara.ui.mobile.compose.rememberEditorFocus
+import net.ragiljarvis.lara.ui.mobile.compose.verticalScrollbar
+import net.ragiljarvis.lara.ui.mobile.server.ProfileEditorResult.finishDeleted
+import net.ragiljarvis.lara.ui.mobile.server.ProfileEditorResult.finishSaved
+import net.ragiljarvis.lara.util.Utils
+import net.ragiljarvis.lara.vm.ServerViewModel
 import kotlinx.coroutines.CoroutineScope
+import java.util.Calendar
 
 abstract class BaseServerActivity : BaseComponentActivity() {
 
@@ -129,6 +141,89 @@ abstract class BaseServerActivity : BaseComponentActivity() {
                 keyboardType = KeyboardType.Number,
                 isError = state.isPortError
             )
+            ExpiryField(state)
+        }
+    }
+
+    /**
+     * Expiry is an informational label on the profile: it never triggers deletion and no background
+     * job reads it. Picking a date stores the end of that day in epoch millis.
+     */
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Composable
+    protected fun ExpiryField(state: ServerUiState) {
+        var showPicker by rememberSaveable { mutableStateOf(false) }
+        val expiryMillis = state.expiry.toLongOrNull()?.takeIf { it > 0L }
+        val displayed = if (expiryMillis == null) {
+            stringResource(R.string.expiry_none)
+        } else {
+            Utils.formatTimestamp(expiryMillis, "yyyy-MM-dd")
+        }
+
+        OutlinedTextField(
+            value = displayed,
+            onValueChange = {},
+            readOnly = true,
+            label = { Text(stringResource(R.string.server_lab_expiry)) },
+            trailingIcon = {
+                IconButton(onClick = { showPicker = true }) {
+                    Icon(
+                        painterResource(R.drawable.ic_edit_24dp),
+                        contentDescription = stringResource(R.string.server_lab_expiry)
+                    )
+                }
+            },
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
+                cursorColor = MaterialTheme.colorScheme.secondary,
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { showPicker = true }
+        )
+
+        if (expiryMillis != null) {
+            TextButton(onClick = { state.expiry = "" }) {
+                Text(stringResource(R.string.action_clear_expiry))
+            }
+        }
+
+        if (showPicker) {
+            val pickerState = remember(expiryMillis) {
+                val cal = Calendar.getInstance().apply {
+                    timeInMillis = expiryMillis ?: System.currentTimeMillis()
+                }
+                DatePickerState(
+                    initialSelectedDateMillis = cal.timeInMillis,
+                    initialDisplayedMonthMillis = cal.timeInMillis
+                )
+            }
+            DatePickerDialog(
+                onDismissRequest = { showPicker = false },
+                confirmButton = {
+                    TextButton(onClick = {
+                        pickerState.selectedDateMillis?.let { selected ->
+                            val cal = Calendar.getInstance().apply { timeInMillis = selected }
+                            cal.set(Calendar.HOUR_OF_DAY, 23)
+                            cal.set(Calendar.MINUTE, 59)
+                            cal.set(Calendar.SECOND, 59)
+                            cal.set(Calendar.MILLISECOND, 0)
+                            state.expiry = cal.timeInMillis.toString()
+                        }
+                        showPicker = false
+                    }) {
+                        Text(stringResource(R.string.action_ok))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showPicker = false }) {
+                        Text(stringResource(R.string.action_cancel))
+                    }
+                }
+            ) {
+                DatePicker(state = pickerState)
+            }
         }
     }
 

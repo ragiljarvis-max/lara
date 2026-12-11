@@ -1,4 +1,4 @@
-package com.v2ray.ang.enums
+package net.ragiljarvis.lara.enums
 
 enum class RoutingType(val fileName: String) {
     WHITE("custom_routing_white"),

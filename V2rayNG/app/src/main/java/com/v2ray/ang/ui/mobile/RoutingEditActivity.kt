@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile
+package net.ragiljarvis.lara.ui.mobile
 
 import android.app.Activity
 import android.os.Bundle
@@ -38,22 +38,22 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.v2ray.ang.AppConfig.BUILTIN_OUTBOUND_TAGS
-import com.v2ray.ang.AppConfig.TAG_PROXY
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.RulesetItem
-import com.v2ray.ang.extension.nullIfBlank
-import com.v2ray.ang.handler.SettingsManager
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
-import com.v2ray.ang.ui.mobile.compose.FormDropdownField
-import com.v2ray.ang.ui.mobile.compose.FormTextField
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
-import com.v2ray.ang.ui.mobile.compose.ServerSelectListDialog
-import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
-import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
-import com.v2ray.ang.vm.RoutingEditViewModel
+import net.ragiljarvis.lara.AppConfig.BUILTIN_OUTBOUND_TAGS
+import net.ragiljarvis.lara.AppConfig.TAG_PROXY
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.RulesetItem
+import net.ragiljarvis.lara.extension.nullIfBlank
+import net.ragiljarvis.lara.handler.SettingsManager
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.compose.AppTopBar
+import net.ragiljarvis.lara.ui.mobile.compose.DeleteConfirmDialog
+import net.ragiljarvis.lara.ui.mobile.compose.FormDropdownField
+import net.ragiljarvis.lara.ui.mobile.compose.FormTextField
+import net.ragiljarvis.lara.ui.mobile.compose.NavigationBarsSpacer
+import net.ragiljarvis.lara.ui.mobile.compose.ServerSelectListDialog
+import net.ragiljarvis.lara.ui.mobile.compose.SettingsSwitchItem
+import net.ragiljarvis.lara.ui.mobile.compose.verticalScrollbar
+import net.ragiljarvis.lara.vm.RoutingEditViewModel
 import kotlinx.coroutines.launch
 
 private val ROUTING_NETWORK_OPTIONS = listOf("tcp", "udp", "tcp,udp")

@@ -1,4 +1,4 @@
-package com.v2ray.ang.dto.entities
+package net.ragiljarvis.lara.dto.entities
 
 data class SubscriptionItem(
     var remarks: String = "",

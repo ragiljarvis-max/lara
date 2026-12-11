@@ -1,4 +1,4 @@
-package com.v2ray.ang.vm
+package net.ragiljarvis.lara.vm
 
 /**
  * Base interface for ViewModel UI events.

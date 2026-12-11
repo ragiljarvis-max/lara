@@ -1,8 +1,8 @@
-package com.v2ray.ang.service
+package net.ragiljarvis.lara.service
 
 import android.content.Context
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.util.LogUtil
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

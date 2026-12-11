@@ -1,4 +1,4 @@
-package com.v2ray.ang.helper
+package net.ragiljarvis.lara.helper
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -8,9 +8,9 @@ import android.content.Context
 import android.os.Build
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
-import com.v2ray.ang.R
-import com.v2ray.ang.enums.NotificationChannelType
-import com.v2ray.ang.handler.AppLocaleManager
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.enums.NotificationChannelType
+import net.ragiljarvis.lara.handler.AppLocaleManager
 
 /**
  * Unified notification helper for different notification channels.

@@ -1,10 +1,10 @@
-package com.v2ray.ang.ui.mobile.main.component
+package net.ragiljarvis.lara.ui.mobile.main.component
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.ui.res.stringResource
-import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.ui.mobile.compose.DeleteConfirmDialog
 
 data class ServerDeleteTarget(
     val guid: String,

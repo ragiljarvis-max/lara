@@ -1,4 +1,4 @@
-package com.v2ray.ang
+package net.ragiljarvis.lara
 
 
 object AppConfig {
@@ -97,6 +97,20 @@ object AppConfig {
 
     /** Cache keys. */
     const val CACHE_SUBSCRIPTION_ID = "cache_subscription_id"
+
+    /** User-defined groups (mobile main): ordered id registry, per-group prefs, member lists. */
+    const val KEY_USER_GROUPS = "user_groups_registry"
+    const val PREF_USER_GROUP_PREFIX = "pref_user_group_"
+    const val KEY_USER_GROUP_SERVERS_PREFIX = "user_group_servers_"
+    const val DEFAULT_GROUP_ID = ""
+    const val USER_GROUP_MAX_DEPTH = 10
+
+    /** Main-screen protocol filter; empty string means "All". */
+    const val PREF_MAIN_PROTOCOL_FILTER = "pref_main_protocol_filter"
+
+    /** A config is flagged "expiring soon" within this many days of its expiry label. */
+    const val EXPIRY_SOON_DAYS = 7L
+    const val EXPIRY_SOON_MILLIS = EXPIRY_SOON_DAYS * 24L * 60L * 60L * 1000L
 
     /** Protocol identifiers. */
     const val PROTOCOL_FREEDOM = "freedom"

@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile
+package net.ragiljarvis.lara.ui.mobile
 
 import android.content.Context
 import android.content.Intent
@@ -27,16 +27,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.AppInfo
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.ui.mobile.compose.AppDropdownMenuItems
-import com.v2ray.ang.ui.mobile.compose.AppListItem
-import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.ui.mobile.compose.ItemDivider
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsBottomPadding
-import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
-import com.v2ray.ang.vm.AppPickerViewModel
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.AppInfo
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.compose.AppDropdownMenuItems
+import net.ragiljarvis.lara.ui.mobile.compose.AppListItem
+import net.ragiljarvis.lara.ui.mobile.compose.AppTopBar
+import net.ragiljarvis.lara.ui.mobile.compose.ItemDivider
+import net.ragiljarvis.lara.ui.mobile.compose.NavigationBarsBottomPadding
+import net.ragiljarvis.lara.ui.mobile.compose.verticalScrollbar
+import net.ragiljarvis.lara.vm.AppPickerViewModel
 
 private enum class AppPickerMenuAction(@StringRes val labelRes: Int) {
     SelectAll(R.string.menu_item_select_all),

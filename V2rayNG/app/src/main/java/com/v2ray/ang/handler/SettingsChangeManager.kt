@@ -1,6 +1,6 @@
-package com.v2ray.ang.handler
+package net.ragiljarvis.lara.handler
 
-import com.v2ray.ang.AppConfig
+import net.ragiljarvis.lara.AppConfig
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**

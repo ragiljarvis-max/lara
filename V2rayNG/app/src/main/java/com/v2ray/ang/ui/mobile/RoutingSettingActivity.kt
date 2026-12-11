@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile
+package net.ragiljarvis.lara.ui.mobile
 
 import android.content.Intent
 import android.os.Bundle
@@ -40,20 +40,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.RulesetItem
-import com.v2ray.ang.enums.RoutingType
-import com.v2ray.ang.ui.mobile.base.HelperBaseComponentActivity
-import com.v2ray.ang.ui.mobile.compose.AppDropdownMenuItems
-import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.ui.mobile.compose.ItemDivider
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsBottomPadding
-import com.v2ray.ang.ui.mobile.compose.ReorderableListItem
-import com.v2ray.ang.ui.mobile.compose.SelectListDialog
-import com.v2ray.ang.ui.mobile.compose.SettingsListItem
-import com.v2ray.ang.ui.mobile.compose.colorConfigType
-import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
-import com.v2ray.ang.vm.RoutingSettingsViewModel
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.RulesetItem
+import net.ragiljarvis.lara.enums.RoutingType
+import net.ragiljarvis.lara.ui.mobile.base.HelperBaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.compose.AppDropdownMenuItems
+import net.ragiljarvis.lara.ui.mobile.compose.AppTopBar
+import net.ragiljarvis.lara.ui.mobile.compose.ItemDivider
+import net.ragiljarvis.lara.ui.mobile.compose.NavigationBarsBottomPadding
+import net.ragiljarvis.lara.ui.mobile.compose.ReorderableListItem
+import net.ragiljarvis.lara.ui.mobile.compose.SelectListDialog
+import net.ragiljarvis.lara.ui.mobile.compose.SettingsListItem
+import net.ragiljarvis.lara.ui.mobile.compose.colorConfigType
+import net.ragiljarvis.lara.ui.mobile.compose.verticalScrollbar
+import net.ragiljarvis.lara.vm.RoutingSettingsViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 

@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.settings
+package net.ragiljarvis.lara.ui.tv.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -39,12 +39,12 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import com.v2ray.ang.R
-import com.v2ray.ang.ui.tv.compose.TvDialogButton
-import com.v2ray.ang.ui.tv.compose.TvFormInput
-import com.v2ray.ang.ui.tv.compose.dpadFocusOutline
-import com.v2ray.ang.ui.tv.compose.rememberTvTextFieldState
-import com.v2ray.ang.ui.tv.compose.requestFocusWhenReady
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.ui.tv.compose.TvDialogButton
+import net.ragiljarvis.lara.ui.tv.compose.TvFormInput
+import net.ragiljarvis.lara.ui.tv.compose.dpadFocusOutline
+import net.ragiljarvis.lara.ui.tv.compose.rememberTvTextFieldState
+import net.ragiljarvis.lara.ui.tv.compose.requestFocusWhenReady
 
 @Composable
 internal fun TvSettingsEditDialog(

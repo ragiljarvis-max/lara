@@ -1,7 +1,7 @@
-package com.v2ray.ang.core
+package net.ragiljarvis.lara.core
 
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.dto.V2rayConfig
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.dto.V2rayConfig
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test

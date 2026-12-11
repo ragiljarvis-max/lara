@@ -1,9 +1,9 @@
-package com.v2ray.ang.dto.entities
+package net.ragiljarvis.lara.dto.entities
 
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.extension.isNotNullEmpty
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.extension.isNotNullEmpty
+import net.ragiljarvis.lara.util.Utils
 
 data class ProfileItem(
     val configVersion: Int = 4,
@@ -84,6 +84,12 @@ data class ProfileItem(
     var proxyChainProfileList: List<String>? = null,
 
     var browserDialerMode: String? = null,
+
+    /**
+     * Expiry label in epoch milliseconds, or null when the config has no expiry.
+     * Informational only: nothing is auto-deleted and no job acts on it.
+     */
+    var expiry: Long? = null,
 ) {
 
     companion object {

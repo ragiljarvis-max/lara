@@ -1,6 +1,6 @@
-package com.v2ray.ang.util
+package net.ragiljarvis.lara.util
 
-import com.v2ray.ang.AppConfig
+import net.ragiljarvis.lara.AppConfig
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileInputStream

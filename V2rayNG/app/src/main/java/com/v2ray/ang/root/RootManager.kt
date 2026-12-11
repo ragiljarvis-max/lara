@@ -1,7 +1,7 @@
-package com.v2ray.ang.root
+package net.ragiljarvis.lara.root
 
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.util.LogUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

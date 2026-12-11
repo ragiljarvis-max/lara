@@ -1,4 +1,4 @@
-package com.v2ray.ang.enums
+package net.ragiljarvis.lara.enums
 
 /**
  * VPN interface address configuration enum class

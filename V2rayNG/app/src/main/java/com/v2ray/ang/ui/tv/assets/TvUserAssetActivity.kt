@@ -1,15 +1,15 @@
-package com.v2ray.ang.ui.tv.assets
+package net.ragiljarvis.lara.ui.tv.assets
 
 import android.content.Intent
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.v2ray.ang.R
-import com.v2ray.ang.extension.toast
-import com.v2ray.ang.ui.mobile.base.HelperBaseComponentActivity
-import com.v2ray.ang.util.Utils
-import com.v2ray.ang.vm.UserAssetViewModel
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.extension.toast
+import net.ragiljarvis.lara.ui.mobile.base.HelperBaseComponentActivity
+import net.ragiljarvis.lara.util.Utils
+import net.ragiljarvis.lara.vm.UserAssetViewModel
 import java.io.File
 
 class TvUserAssetActivity : HelperBaseComponentActivity() {

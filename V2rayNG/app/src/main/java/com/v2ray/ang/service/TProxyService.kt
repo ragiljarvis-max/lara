@@ -1,12 +1,12 @@
-package com.v2ray.ang.service
+package net.ragiljarvis.lara.service
 
 import android.content.Context
 import android.os.ParcelFileDescriptor
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.contracts.Tun2SocksControl
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.SettingsManager
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.contracts.Tun2SocksControl
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.SettingsManager
+import net.ragiljarvis.lara.util.LogUtil
 import java.io.File
 
 /**

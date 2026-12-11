@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.apppicker
+package net.ragiljarvis.lara.ui.tv.apppicker
 
 import android.content.Context
 import android.content.Intent
@@ -9,9 +9,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.vm.AppPickerViewModel
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.vm.AppPickerViewModel
 
 class TvAppPickerActivity : BaseComponentActivity() {
     companion object {

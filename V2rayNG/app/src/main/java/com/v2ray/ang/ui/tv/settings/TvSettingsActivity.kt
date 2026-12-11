@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.settings
+package net.ragiljarvis.lara.ui.tv.settings
 
 import android.os.Bundle
 import androidx.activity.viewModels
@@ -35,11 +35,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.ui.tv.compose.TvIconButton
-import com.v2ray.ang.ui.tv.compose.requestFocusWhenReady
-import com.v2ray.ang.vm.SettingsViewModel
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.ui.tv.compose.TvIconButton
+import net.ragiljarvis.lara.ui.tv.compose.requestFocusWhenReady
+import net.ragiljarvis.lara.vm.SettingsViewModel
 import kotlinx.coroutines.launch
 
 class TvSettingsActivity : BaseComponentActivity() {

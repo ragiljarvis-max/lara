@@ -1,4 +1,4 @@
-package com.v2ray.ang.contracts
+package net.ragiljarvis.lara.contracts
 
 import android.app.Service
 import android.net.Network

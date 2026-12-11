@@ -1,18 +1,18 @@
-package com.v2ray.ang.root
+package net.ragiljarvis.lara.root
 
 import android.content.Context
 import android.os.Process
 import android.util.AtomicFile
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.SettingsManager
-import com.v2ray.ang.root.RootProxyManager.TABLE
-import com.v2ray.ang.root.RootProxyManager.TUN
-import com.v2ray.ang.root.RootProxyManager.buildLanShareSetup
-import com.v2ray.ang.root.RootProxyManager.teardown
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.util.PackageUidResolver
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.SettingsManager
+import net.ragiljarvis.lara.root.RootProxyManager.TABLE
+import net.ragiljarvis.lara.root.RootProxyManager.TUN
+import net.ragiljarvis.lara.root.RootProxyManager.buildLanShareSetup
+import net.ragiljarvis.lara.root.RootProxyManager.teardown
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.util.PackageUidResolver
+import net.ragiljarvis.lara.util.Utils
 import java.io.File
 
 /**

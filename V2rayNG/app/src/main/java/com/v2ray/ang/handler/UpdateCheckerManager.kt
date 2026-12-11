@@ -1,15 +1,15 @@
-package com.v2ray.ang.handler
+package net.ragiljarvis.lara.handler
 
 import android.os.Build
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.BuildConfig
-import com.v2ray.ang.dto.CheckUpdateResult
-import com.v2ray.ang.dto.GitHubRelease
-import com.v2ray.ang.dto.UrlContentRequest
-import com.v2ray.ang.extension.concatUrl
-import com.v2ray.ang.util.HttpUtil
-import com.v2ray.ang.util.JsonUtil
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.BuildConfig
+import net.ragiljarvis.lara.dto.CheckUpdateResult
+import net.ragiljarvis.lara.dto.GitHubRelease
+import net.ragiljarvis.lara.dto.UrlContentRequest
+import net.ragiljarvis.lara.extension.concatUrl
+import net.ragiljarvis.lara.util.HttpUtil
+import net.ragiljarvis.lara.util.JsonUtil
+import net.ragiljarvis.lara.util.LogUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

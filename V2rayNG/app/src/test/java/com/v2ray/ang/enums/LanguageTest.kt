@@ -1,4 +1,4 @@
-package com.v2ray.ang.enums
+package net.ragiljarvis.lara.enums
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test

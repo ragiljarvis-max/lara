@@ -1,14 +1,14 @@
-package com.v2ray.ang.ui.mobile.server
+package net.ragiljarvis.lara.ui.mobile.server
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.ui.mobile.compose.FormTextField
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.ui.mobile.compose.FormTextField
 
 class ServerWireguardActivity : BaseServerActivity() {
 

@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.shortcut
+package net.ragiljarvis.lara.ui.shortcut
 
 import android.os.Bundle
 import androidx.activity.viewModels
@@ -28,13 +28,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsBottomPadding
-import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
-import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
-import com.v2ray.ang.vm.TaskerViewModel
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.compose.AppTopBar
+import net.ragiljarvis.lara.ui.mobile.compose.NavigationBarsBottomPadding
+import net.ragiljarvis.lara.ui.mobile.compose.SettingsSwitchItem
+import net.ragiljarvis.lara.ui.mobile.compose.verticalScrollbar
+import net.ragiljarvis.lara.vm.TaskerViewModel
 
 data class TaskerItem(
     val label: String,

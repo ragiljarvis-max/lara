@@ -1,13 +1,13 @@
-package com.v2ray.ang.vm
+package net.ragiljarvis.lara.vm
 
 import android.app.Application
 import android.content.Intent
 import android.net.Uri
 import androidx.lifecycle.viewModelScope
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.handler.AngConfigManager
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.handler.AngConfigManager
+import net.ragiljarvis.lara.util.LogUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

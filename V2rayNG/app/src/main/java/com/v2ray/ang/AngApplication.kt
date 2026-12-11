@@ -1,14 +1,14 @@
-package com.v2ray.ang
+package net.ragiljarvis.lara
 
 import android.app.Application
 import android.content.Context
 import androidx.work.Configuration
 import androidx.work.WorkManager
-import com.v2ray.ang.AppConfig.ANG_PACKAGE
-import com.v2ray.ang.handler.AppLocaleManager
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.SettingsManager
-import com.v2ray.ang.ui.mobile.compose.ThemeManager
+import net.ragiljarvis.lara.AppConfig.ANG_PACKAGE
+import net.ragiljarvis.lara.handler.AppLocaleManager
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.SettingsManager
+import net.ragiljarvis.lara.ui.mobile.compose.ThemeManager
 
 class AngApplication : Application() {
     companion object {

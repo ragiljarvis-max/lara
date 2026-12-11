@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile.server
+package net.ragiljarvis.lara.ui.mobile.server
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -10,17 +10,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.extension.toast
-import com.v2ray.ang.extension.toastSuccess
-import com.v2ray.ang.handler.CertificateFingerprintManager
-import com.v2ray.ang.ui.mobile.compose.FormDropdownField
-import com.v2ray.ang.ui.mobile.compose.FormTextField
-import com.v2ray.ang.ui.mobile.compose.LocalEditorFocus
-import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.extension.toast
+import net.ragiljarvis.lara.extension.toastSuccess
+import net.ragiljarvis.lara.handler.CertificateFingerprintManager
+import net.ragiljarvis.lara.ui.mobile.compose.FormDropdownField
+import net.ragiljarvis.lara.ui.mobile.compose.FormTextField
+import net.ragiljarvis.lara.ui.mobile.compose.LocalEditorFocus
+import net.ragiljarvis.lara.ui.mobile.compose.SettingsSwitchItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

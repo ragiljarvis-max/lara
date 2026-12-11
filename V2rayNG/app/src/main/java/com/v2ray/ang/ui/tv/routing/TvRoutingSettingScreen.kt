@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.routing
+package net.ragiljarvis.lara.ui.tv.routing
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -42,29 +42,29 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.RulesetItem
-import com.v2ray.ang.extension.moveItem
-import com.v2ray.ang.ui.tv.compose.DpadReorderItem
-import com.v2ray.ang.ui.tv.compose.TvDeleteConfirmDialog
-import com.v2ray.ang.ui.tv.compose.TvIconButton
-import com.v2ray.ang.ui.tv.compose.TvListRowSwitch
-import com.v2ray.ang.ui.tv.compose.dpadClickable
-import com.v2ray.ang.ui.tv.compose.dpadFocusOutline
-import com.v2ray.ang.ui.tv.compose.dpadLongPressToMove
-import com.v2ray.ang.ui.tv.compose.dpadOrderedFocusNavigation
-import com.v2ray.ang.ui.tv.compose.dpadPopupHorizontalNavigation
-import com.v2ray.ang.ui.tv.compose.dpadTopBarFocusNavigation
-import com.v2ray.ang.ui.tv.compose.dpadVerticalFocusNavigation
-import com.v2ray.ang.ui.tv.compose.focusAfterRemoval
-import com.v2ray.ang.ui.tv.compose.keepDpadReorderItemVisible
-import com.v2ray.ang.ui.tv.compose.rememberDpadFocusTargets
-import com.v2ray.ang.ui.tv.compose.rememberLazyDpadFocus
-import com.v2ray.ang.ui.tv.compose.rememberSyncedDpadReorderState
-import com.v2ray.ang.ui.tv.compose.requestFocusWhenReady
-import com.v2ray.ang.ui.tv.compose.tvListRowDecoration
-import com.v2ray.ang.ui.tv.compose.verticalDpadReorderTarget
-import com.v2ray.ang.ui.tv.settings.TvSettingsListDialog
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.RulesetItem
+import net.ragiljarvis.lara.extension.moveItem
+import net.ragiljarvis.lara.ui.tv.compose.DpadReorderItem
+import net.ragiljarvis.lara.ui.tv.compose.TvDeleteConfirmDialog
+import net.ragiljarvis.lara.ui.tv.compose.TvIconButton
+import net.ragiljarvis.lara.ui.tv.compose.TvListRowSwitch
+import net.ragiljarvis.lara.ui.tv.compose.dpadClickable
+import net.ragiljarvis.lara.ui.tv.compose.dpadFocusOutline
+import net.ragiljarvis.lara.ui.tv.compose.dpadLongPressToMove
+import net.ragiljarvis.lara.ui.tv.compose.dpadOrderedFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.dpadPopupHorizontalNavigation
+import net.ragiljarvis.lara.ui.tv.compose.dpadTopBarFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.dpadVerticalFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.focusAfterRemoval
+import net.ragiljarvis.lara.ui.tv.compose.keepDpadReorderItemVisible
+import net.ragiljarvis.lara.ui.tv.compose.rememberDpadFocusTargets
+import net.ragiljarvis.lara.ui.tv.compose.rememberLazyDpadFocus
+import net.ragiljarvis.lara.ui.tv.compose.rememberSyncedDpadReorderState
+import net.ragiljarvis.lara.ui.tv.compose.requestFocusWhenReady
+import net.ragiljarvis.lara.ui.tv.compose.tvListRowDecoration
+import net.ragiljarvis.lara.ui.tv.compose.verticalDpadReorderTarget
+import net.ragiljarvis.lara.ui.tv.settings.TvSettingsListDialog
 
 private enum class RoutingControl { Back, Add, More, Strategy, Rule, Enable, Edit, Delete }
 private enum class RoutingDialog { Strategy, Presets }

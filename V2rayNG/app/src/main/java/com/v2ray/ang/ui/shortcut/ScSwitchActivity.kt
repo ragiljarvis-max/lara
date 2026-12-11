@@ -1,11 +1,11 @@
-package com.v2ray.ang.ui.shortcut
+package net.ragiljarvis.lara.ui.shortcut
 
 import android.os.Bundle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import com.v2ray.ang.core.CoreServiceManager
-import com.v2ray.ang.core.LauncherManager
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.core.CoreServiceManager
+import net.ragiljarvis.lara.core.LauncherManager
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
 
 class ScSwitchActivity : BaseComponentActivity() {
 

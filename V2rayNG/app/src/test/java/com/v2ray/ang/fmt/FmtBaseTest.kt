@@ -1,6 +1,6 @@
-package com.v2ray.ang.fmt
+package net.ragiljarvis.lara.fmt
 
-import com.v2ray.ang.enums.NetworkType
+import net.ragiljarvis.lara.enums.NetworkType
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull

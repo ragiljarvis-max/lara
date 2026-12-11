@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.compose
+package net.ragiljarvis.lara.ui.tv.compose
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box

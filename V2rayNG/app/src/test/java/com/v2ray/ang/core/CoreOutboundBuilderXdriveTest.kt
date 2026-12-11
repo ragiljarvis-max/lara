@@ -1,12 +1,12 @@
-package com.v2ray.ang.core
+package net.ragiljarvis.lara.core
 
 import com.google.gson.JsonParser
-import com.v2ray.ang.dto.V2rayConfig.OutboundBean
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.enums.NetworkType
-import com.v2ray.ang.util.JsonUtil
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.dto.V2rayConfig.OutboundBean
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.enums.NetworkType
+import net.ragiljarvis.lara.util.JsonUtil
+import net.ragiljarvis.lara.util.LogUtil
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue

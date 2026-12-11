@@ -1,4 +1,4 @@
-package com.v2ray.ang.service
+package net.ragiljarvis.lara.service
 
 import android.annotation.SuppressLint
 import android.app.Service
@@ -11,19 +11,19 @@ import android.net.VpnService
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.os.StrictMode
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.AppConfig.LOOPBACK
-import com.v2ray.ang.BuildConfig
-import com.v2ray.ang.contracts.ServiceControl
-import com.v2ray.ang.contracts.Tun2SocksControl
-import com.v2ray.ang.core.CoreServiceManager
-import com.v2ray.ang.handler.AppLocaleManager
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.NotificationManager
-import com.v2ray.ang.handler.SettingsManager
-import com.v2ray.ang.root.RootLanSharing
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.AppConfig.LOOPBACK
+import net.ragiljarvis.lara.BuildConfig
+import net.ragiljarvis.lara.contracts.ServiceControl
+import net.ragiljarvis.lara.contracts.Tun2SocksControl
+import net.ragiljarvis.lara.core.CoreServiceManager
+import net.ragiljarvis.lara.handler.AppLocaleManager
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.NotificationManager
+import net.ragiljarvis.lara.handler.SettingsManager
+import net.ragiljarvis.lara.root.RootLanSharing
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.util.Utils
 import java.lang.ref.SoftReference
 import java.util.concurrent.atomic.AtomicBoolean
 

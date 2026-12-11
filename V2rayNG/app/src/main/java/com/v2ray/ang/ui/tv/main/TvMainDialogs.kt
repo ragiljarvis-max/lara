@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.main
+package net.ragiljarvis.lara.ui.tv.main
 
 import android.graphics.Bitmap
 import androidx.annotation.StringRes
@@ -11,16 +11,16 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.extension.isComplexType
-import com.v2ray.ang.ui.mobile.main.MainAction
-import com.v2ray.ang.ui.mobile.main.component.ServerRowUiModel
-import com.v2ray.ang.ui.mobile.main.component.dispatch
-import com.v2ray.ang.ui.mobile.main.component.serverMenuActions
-import com.v2ray.ang.ui.tv.compose.TvActionDialog
-import com.v2ray.ang.ui.tv.compose.TvDeleteConfirmDialog
-import com.v2ray.ang.ui.tv.compose.TvQRCodeDialog
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.extension.isComplexType
+import net.ragiljarvis.lara.ui.mobile.main.MainAction
+import net.ragiljarvis.lara.ui.mobile.main.component.ServerRowUiModel
+import net.ragiljarvis.lara.ui.mobile.main.component.dispatch
+import net.ragiljarvis.lara.ui.mobile.main.component.serverMenuActions
+import net.ragiljarvis.lara.ui.tv.compose.TvActionDialog
+import net.ragiljarvis.lara.ui.tv.compose.TvDeleteConfirmDialog
+import net.ragiljarvis.lara.ui.tv.compose.TvQRCodeDialog
 
 internal enum class TvBulkDeleteTarget(@StringRes val messageRes: Int, val action: MainAction) {
     Duplicate(R.string.confirm_delete_duplicate_profiles, MainAction.RemoveDuplicateServers),

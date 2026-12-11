@@ -1,4 +1,4 @@
-package com.v2ray.ang.root
+package net.ragiljarvis.lara.root
 
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.TimeUnit

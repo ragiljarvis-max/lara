@@ -1,11 +1,11 @@
-package com.v2ray.ang.ui.settings
+package net.ragiljarvis.lara.ui.settings
 
 import android.app.Application
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.provider.Settings
-import com.v2ray.ang.vm.SettingsViewModel
+import net.ragiljarvis.lara.vm.SettingsViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Assertions.assertEquals

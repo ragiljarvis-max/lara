@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.routing
+package net.ragiljarvis.lara.ui.tv.routing
 
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
@@ -9,10 +9,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import com.v2ray.ang.R
-import com.v2ray.ang.enums.RoutingType
-import com.v2ray.ang.ui.mobile.base.HelperBaseComponentActivity
-import com.v2ray.ang.vm.RoutingSettingsViewModel
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.enums.RoutingType
+import net.ragiljarvis.lara.ui.mobile.base.HelperBaseComponentActivity
+import net.ragiljarvis.lara.vm.RoutingSettingsViewModel
 import kotlinx.coroutines.launch
 
 class TvRoutingSettingActivity : HelperBaseComponentActivity() {

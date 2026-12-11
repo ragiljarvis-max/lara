@@ -1,14 +1,14 @@
-package com.v2ray.ang.vm
+package net.ragiljarvis.lara.vm
 
 import android.app.Application
 import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.v2ray.ang.AngApplication
-import com.v2ray.ang.extension.toast
-import com.v2ray.ang.extension.toastError
-import com.v2ray.ang.extension.toastSuccess
-import com.v2ray.ang.handler.AppLocaleManager
+import net.ragiljarvis.lara.AngApplication
+import net.ragiljarvis.lara.extension.toast
+import net.ragiljarvis.lara.extension.toastError
+import net.ragiljarvis.lara.extension.toastSuccess
+import net.ragiljarvis.lara.handler.AppLocaleManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow

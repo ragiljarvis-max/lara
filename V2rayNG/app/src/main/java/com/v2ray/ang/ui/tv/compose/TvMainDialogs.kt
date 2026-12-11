@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.compose
+package net.ragiljarvis.lara.ui.tv.compose
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
@@ -31,7 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.v2ray.ang.R
+import net.ragiljarvis.lara.R
 
 @Composable
 internal fun TvDeleteConfirmDialog(

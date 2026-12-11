@@ -1,4 +1,4 @@
-package com.v2ray.ang.service
+package net.ragiljarvis.lara.service
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -8,14 +8,14 @@ import android.graphics.drawable.Icon
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import androidx.core.content.ContextCompat
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.core.CoreServiceManager
-import com.v2ray.ang.core.LauncherManager
-import com.v2ray.ang.handler.AppLocaleManager
-import com.v2ray.ang.helper.MessageHelper
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.core.CoreServiceManager
+import net.ragiljarvis.lara.core.LauncherManager
+import net.ragiljarvis.lara.handler.AppLocaleManager
+import net.ragiljarvis.lara.helper.MessageHelper
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.util.Utils
 import java.lang.ref.SoftReference
 
 class QSTileService : TileService() {

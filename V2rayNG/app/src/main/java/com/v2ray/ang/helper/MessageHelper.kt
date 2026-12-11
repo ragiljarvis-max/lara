@@ -1,4 +1,4 @@
-package com.v2ray.ang.helper
+package net.ragiljarvis.lara.helper
 
 import android.app.Activity
 import android.content.BroadcastReceiver
@@ -7,12 +7,12 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.content.ContextCompat
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.dto.SubscriptionUpdateMessage
-import com.v2ray.ang.dto.TestServiceMessage
-import com.v2ray.ang.service.CoreTestService
-import com.v2ray.ang.service.SubscriptionUpdateService
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.dto.SubscriptionUpdateMessage
+import net.ragiljarvis.lara.dto.TestServiceMessage
+import net.ragiljarvis.lara.service.CoreTestService
+import net.ragiljarvis.lara.service.SubscriptionUpdateService
+import net.ragiljarvis.lara.util.LogUtil
 import java.io.Serializable
 
 object MessageHelper {

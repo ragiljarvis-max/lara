@@ -1,15 +1,15 @@
-package com.v2ray.ang.ui.shortcut
+package net.ragiljarvis.lara.ui.shortcut
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import com.v2ray.ang.R
-import com.v2ray.ang.extension.toastError
-import com.v2ray.ang.extension.toastSuccess
-import com.v2ray.ang.handler.AngConfigManager
-import com.v2ray.ang.ui.mobile.base.HelperBaseComponentActivity
-import com.v2ray.ang.ui.mobile.main.MainActivity
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.extension.toastError
+import net.ragiljarvis.lara.extension.toastSuccess
+import net.ragiljarvis.lara.handler.AngConfigManager
+import net.ragiljarvis.lara.ui.mobile.base.HelperBaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.main.MainActivity
 
 class ScScannerActivity : HelperBaseComponentActivity() {
 

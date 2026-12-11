@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.subscription
+package net.ragiljarvis.lara.ui.tv.subscription
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,15 +25,15 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.SubscriptionItem
-import com.v2ray.ang.extension.toTrafficString
-import com.v2ray.ang.ui.tv.compose.DpadReorderItem
-import com.v2ray.ang.ui.tv.compose.TvIconButton
-import com.v2ray.ang.ui.tv.compose.TvListRowSwitch
-import com.v2ray.ang.ui.tv.compose.dpadLongPressToMove
-import com.v2ray.ang.ui.tv.compose.tvListRowDecoration
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.SubscriptionItem
+import net.ragiljarvis.lara.extension.toTrafficString
+import net.ragiljarvis.lara.ui.tv.compose.DpadReorderItem
+import net.ragiljarvis.lara.ui.tv.compose.TvIconButton
+import net.ragiljarvis.lara.ui.tv.compose.TvListRowSwitch
+import net.ragiljarvis.lara.ui.tv.compose.dpadLongPressToMove
+import net.ragiljarvis.lara.ui.tv.compose.tvListRowDecoration
+import net.ragiljarvis.lara.util.Utils
 
 @Composable
 internal fun TvSubscriptionRow(

@@ -1,8 +1,8 @@
-package com.v2ray.ang.util
+package net.ragiljarvis.lara.util
 
 import android.util.Log
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.handler.MmkvManager
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.handler.MmkvManager
 import java.util.Locale
 
 object LogUtil {

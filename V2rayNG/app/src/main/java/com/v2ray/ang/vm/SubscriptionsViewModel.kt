@@ -1,4 +1,4 @@
-package com.v2ray.ang.vm
+package net.ragiljarvis.lara.vm
 
 import android.app.Application
 import android.graphics.Bitmap
@@ -6,17 +6,17 @@ import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.AP
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.SubscriptionCache
-import com.v2ray.ang.dto.entities.SubscriptionItem
-import com.v2ray.ang.extension.moveItem
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.SettingsChangeManager
-import com.v2ray.ang.handler.SettingsManager
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.util.QRCodeDecoder
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.SubscriptionCache
+import net.ragiljarvis.lara.dto.entities.SubscriptionItem
+import net.ragiljarvis.lara.extension.moveItem
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.SettingsChangeManager
+import net.ragiljarvis.lara.handler.SettingsManager
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.util.QRCodeDecoder
+import net.ragiljarvis.lara.util.Utils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers

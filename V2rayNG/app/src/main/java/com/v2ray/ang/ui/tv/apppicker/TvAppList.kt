@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.apppicker
+package net.ragiljarvis.lara.ui.tv.apppicker
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,13 +29,13 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.AppInfo
-import com.v2ray.ang.ui.tv.compose.dpadFocusOutline
-import com.v2ray.ang.ui.tv.compose.dpadVerticalFocusNavigation
-import com.v2ray.ang.ui.tv.compose.rememberDpadFocusTargets
-import com.v2ray.ang.ui.tv.compose.rememberLazyDpadFocus
-import com.v2ray.ang.util.AppIconFetcher
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.AppInfo
+import net.ragiljarvis.lara.ui.tv.compose.dpadFocusOutline
+import net.ragiljarvis.lara.ui.tv.compose.dpadVerticalFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.rememberDpadFocusTargets
+import net.ragiljarvis.lara.ui.tv.compose.rememberLazyDpadFocus
+import net.ragiljarvis.lara.util.AppIconFetcher
 
 internal class TvAppListFocus(
     val scroll: LazyListState,

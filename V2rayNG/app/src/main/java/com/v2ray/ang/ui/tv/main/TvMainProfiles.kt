@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.main
+package net.ragiljarvis.lara.ui.tv.main
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -43,18 +43,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.GroupMapItem
-import com.v2ray.ang.dto.LocateTarget
-import com.v2ray.ang.ui.mobile.compose.colorConfigType
-import com.v2ray.ang.ui.mobile.compose.colorFabActive
-import com.v2ray.ang.ui.mobile.compose.colorPing
-import com.v2ray.ang.ui.mobile.compose.colorPingRed
-import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
-import com.v2ray.ang.ui.mobile.main.MainAction
-import com.v2ray.ang.ui.mobile.main.MainUiState
-import com.v2ray.ang.ui.mobile.main.component.ServerGroupUiState
-import com.v2ray.ang.ui.mobile.main.component.ServerRowUiModel
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.GroupMapItem
+import net.ragiljarvis.lara.dto.LocateTarget
+import net.ragiljarvis.lara.ui.mobile.compose.colorConfigType
+import net.ragiljarvis.lara.ui.mobile.compose.colorFabActive
+import net.ragiljarvis.lara.ui.mobile.compose.colorPing
+import net.ragiljarvis.lara.ui.mobile.compose.colorPingRed
+import net.ragiljarvis.lara.ui.mobile.compose.verticalScrollbar
+import net.ragiljarvis.lara.ui.mobile.main.MainAction
+import net.ragiljarvis.lara.ui.mobile.main.MainUiState
+import net.ragiljarvis.lara.ui.mobile.main.component.ServerGroupUiState
+import net.ragiljarvis.lara.ui.mobile.main.component.ServerRowUiModel
 import sh.calvin.reorderable.ReorderableCollectionItemScope
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyGridState

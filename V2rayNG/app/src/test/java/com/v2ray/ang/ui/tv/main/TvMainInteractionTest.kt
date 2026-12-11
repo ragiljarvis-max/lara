@@ -1,13 +1,13 @@
-package com.v2ray.ang.ui.tv.main
+package net.ragiljarvis.lara.ui.tv.main
 
 import androidx.compose.runtime.saveable.SaverScope
-import com.v2ray.ang.ui.tv.compose.DpadReorderActivation
-import com.v2ray.ang.ui.tv.compose.DpadReorderDirection
-import com.v2ray.ang.ui.tv.compose.DpadReorderState
-import com.v2ray.ang.ui.tv.compose.TvTextFieldRecoveryAction
-import com.v2ray.ang.ui.tv.compose.dpadRepeatReleaseGuardMillis
-import com.v2ray.ang.ui.tv.compose.tvTextFieldRecoveryAction
-import com.v2ray.ang.ui.tv.compose.twoColumnDpadReorderTarget
+import net.ragiljarvis.lara.ui.tv.compose.DpadReorderActivation
+import net.ragiljarvis.lara.ui.tv.compose.DpadReorderDirection
+import net.ragiljarvis.lara.ui.tv.compose.DpadReorderState
+import net.ragiljarvis.lara.ui.tv.compose.TvTextFieldRecoveryAction
+import net.ragiljarvis.lara.ui.tv.compose.dpadRepeatReleaseGuardMillis
+import net.ragiljarvis.lara.ui.tv.compose.tvTextFieldRecoveryAction
+import net.ragiljarvis.lara.ui.tv.compose.twoColumnDpadReorderTarget
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test

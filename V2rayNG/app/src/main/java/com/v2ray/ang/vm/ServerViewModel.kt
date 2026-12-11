@@ -1,21 +1,21 @@
-package com.v2ray.ang.vm
+package net.ragiljarvis.lara.vm
 
 import android.app.Application
 import androidx.lifecycle.viewModelScope
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.handler.AngConfigManager
-import com.v2ray.ang.handler.CertificateFingerprintManager
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.ui.mobile.server.ServerUiState
-import com.v2ray.ang.util.JsonUtil
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.handler.AngConfigManager
+import net.ragiljarvis.lara.handler.CertificateFingerprintManager
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.ui.mobile.server.ServerUiState
+import net.ragiljarvis.lara.util.JsonUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Shared ViewModel for all Server/Profile editing UIs under com.v2ray.ang.ui.mobile.server.
+ * Shared ViewModel for all Server/Profile editing UIs under net.ragiljarvis.lara.ui.mobile.server.
  * Encapsulates server configuration loading, validation, saving, deletion, and CA256 cert fetching.
  */
 class ServerViewModel(application: Application) : BaseViewModel(application) {

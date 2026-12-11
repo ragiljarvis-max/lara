@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.subscription
+package net.ragiljarvis.lara.ui.tv.subscription
 
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
@@ -8,13 +8,13 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.vm.SubscriptionUpdateViewModel
-import com.v2ray.ang.vm.SubscriptionsViewModel
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.vm.SubscriptionUpdateViewModel
+import net.ragiljarvis.lara.vm.SubscriptionsViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 

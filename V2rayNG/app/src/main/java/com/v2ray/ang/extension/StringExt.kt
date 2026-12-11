@@ -1,4 +1,4 @@
-package com.v2ray.ang.extension
+package net.ragiljarvis.lara.extension
 
 /**
  * Removes all whitespace from the string.

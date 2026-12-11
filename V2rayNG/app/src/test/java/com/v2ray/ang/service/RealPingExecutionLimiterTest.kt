@@ -1,6 +1,6 @@
-package com.v2ray.ang.service
+package net.ragiljarvis.lara.service
 
-import com.v2ray.ang.enums.EConfigType
+import net.ragiljarvis.lara.enums.EConfigType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

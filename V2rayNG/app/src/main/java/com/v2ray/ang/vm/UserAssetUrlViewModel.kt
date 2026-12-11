@@ -1,14 +1,14 @@
-package com.v2ray.ang.vm
+package net.ragiljarvis.lara.vm
 
 import android.app.Application
 import android.text.TextUtils
 import androidx.lifecycle.viewModelScope
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.AssetUrlItem
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.AssetUrlItem
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.util.Utils
 import kotlinx.coroutines.launch
 import java.io.File
 

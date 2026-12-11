@@ -1,24 +1,24 @@
-package com.v2ray.ang.ui.mobile.server
+package net.ragiljarvis.lara.ui.mobile.server
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.setValue
-import com.v2ray.ang.AppConfig.DEFAULT_PORT
-import com.v2ray.ang.AppConfig.MASQUE_LOCAL_ADDRESS_V4
-import com.v2ray.ang.AppConfig.MASQUE_LOCAL_ADDRESS_V6
-import com.v2ray.ang.AppConfig.MASQUE_LOCAL_REMOTE_DNS
-import com.v2ray.ang.AppConfig.REALITY
-import com.v2ray.ang.AppConfig.WIREGUARD_LOCAL_ADDRESS_V4
-import com.v2ray.ang.AppConfig.WIREGUARD_LOCAL_ADDRESS_V6
-import com.v2ray.ang.AppConfig.WIREGUARD_LOCAL_MTU
-import com.v2ray.ang.AppConfig.WIREGUARD_LOCAL_REMOTE_DNS
-import com.v2ray.ang.AppConfig.XDRIVE_SERVICE_GOOGLE_DRIVE
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.enums.NetworkType
-import com.v2ray.ang.extension.nullIfBlank
-import com.v2ray.ang.util.JsonUtil
+import net.ragiljarvis.lara.AppConfig.DEFAULT_PORT
+import net.ragiljarvis.lara.AppConfig.MASQUE_LOCAL_ADDRESS_V4
+import net.ragiljarvis.lara.AppConfig.MASQUE_LOCAL_ADDRESS_V6
+import net.ragiljarvis.lara.AppConfig.MASQUE_LOCAL_REMOTE_DNS
+import net.ragiljarvis.lara.AppConfig.REALITY
+import net.ragiljarvis.lara.AppConfig.WIREGUARD_LOCAL_ADDRESS_V4
+import net.ragiljarvis.lara.AppConfig.WIREGUARD_LOCAL_ADDRESS_V6
+import net.ragiljarvis.lara.AppConfig.WIREGUARD_LOCAL_MTU
+import net.ragiljarvis.lara.AppConfig.WIREGUARD_LOCAL_REMOTE_DNS
+import net.ragiljarvis.lara.AppConfig.XDRIVE_SERVICE_GOOGLE_DRIVE
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.enums.NetworkType
+import net.ragiljarvis.lara.extension.nullIfBlank
+import net.ragiljarvis.lara.util.JsonUtil
 
 class ServerUiState(
     configType: EConfigType,
@@ -75,6 +75,7 @@ class ServerUiState(
     echConfigList: String = "",
     verifyPeerCertByName: String = "",
     pinnedCA256: String = "",
+    expiry: String = "",
     isFetchingCert: Boolean = false
 ) {
     var configType by mutableStateOf(configType)
@@ -131,6 +132,7 @@ class ServerUiState(
     var echConfigList by mutableStateOf(echConfigList)
     var verifyPeerCertByName by mutableStateOf(verifyPeerCertByName)
     var pinnedCA256 by mutableStateOf(pinnedCA256)
+    var expiry by mutableStateOf(expiry)
     var isFetchingCert by mutableStateOf(isFetchingCert)
 
     var isRemarksError by mutableStateOf(false)
@@ -212,7 +214,8 @@ class ServerUiState(
             mldsa65Verify = mldsa65Verify,
             echConfigList = echConfigList,
             verifyPeerCertByName = verifyPeerCertByName,
-            pinnedCA256 = pinnedCA256
+            pinnedCA256 = pinnedCA256,
+            expiry = expiry.toLongOrNull()?.takeIf { it > 0L }
         )
     }
 
@@ -274,7 +277,8 @@ class ServerUiState(
                 mldsa65Verify = initialConfig.mldsa65Verify ?: "",
                 echConfigList = initialConfig.echConfigList ?: "",
                 verifyPeerCertByName = initialConfig.verifyPeerCertByName ?: "",
-                pinnedCA256 = initialConfig.pinnedCA256 ?: ""
+                pinnedCA256 = initialConfig.pinnedCA256 ?: "",
+                expiry = initialConfig.expiry?.toString().orEmpty()
             )
 
         fun from(

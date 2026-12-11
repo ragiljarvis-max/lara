@@ -1,6 +1,6 @@
-package com.v2ray.ang.ui.compose
+package net.ragiljarvis.lara.ui.compose
 
-import com.v2ray.ang.ui.mobile.compose.filterDropdownOptions
+import net.ragiljarvis.lara.ui.mobile.compose.filterDropdownOptions
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 

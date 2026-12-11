@@ -1,12 +1,12 @@
-package com.v2ray.ang.receiver
+package net.ragiljarvis.lara.receiver
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.text.TextUtils
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.core.LauncherManager
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.core.LauncherManager
+import net.ragiljarvis.lara.util.LogUtil
 
 class TaskerReceiver : BroadcastReceiver() {
 

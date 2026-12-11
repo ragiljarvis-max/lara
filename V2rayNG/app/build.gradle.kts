@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.v2ray.ang"
+    namespace = "net.ragiljarvis.lara"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1
@@ -20,28 +20,19 @@ android {
     ndkVersion = providers.gradleProperty("NDK_VERSION").getOrElse("30.0.16248370")
 
     defaultConfig {
-        applicationId = "com.v2ray.ang"
+        applicationId = "net.ragiljarvis.lara"
         minSdk = 24
         targetSdk = 37
-        versionCode = 765
-        versionName = "2.4.5"
+        versionCode = 766
+        versionName = "2.5.0"
 
-        val abiFilterList = providers.gradleProperty("ABI_FILTERS").orNull?.split(';')
+        // arm64-v8a is the only shipped ABI: single split, no universal APK.
         splits {
             abi {
                 isEnable = true
                 reset()
-                if (!abiFilterList.isNullOrEmpty()) {
-                    include(*abiFilterList.toTypedArray())
-                } else {
-                    include(
-                        "arm64-v8a",
-                        "armeabi-v7a",
-                        "x86_64",
-                        "x86"
-                    )
-                }
-                isUniversalApk = abiFilterList.isNullOrEmpty()
+                include("arm64-v8a")
+                isUniversalApk = false
             }
         }
 
@@ -139,7 +130,7 @@ androidComponents {
         )
         val distributionSuffix = if (isFdroid) "-fdroid" else ""
         val abiVersionCodes = mapOf(
-            "armeabi-v7a" to 2, "arm64-v8a" to 1, "x86" to 4, "x86_64" to 3, "universal" to 0
+            "arm64-v8a" to 1
         )
 
         variant.outputs.forEach { output ->

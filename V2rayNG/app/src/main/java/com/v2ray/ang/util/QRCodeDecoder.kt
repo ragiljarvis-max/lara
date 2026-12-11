@@ -1,4 +1,4 @@
-package com.v2ray.ang.util
+package net.ragiljarvis.lara.util
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory

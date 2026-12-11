@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.main
+package net.ragiljarvis.lara.ui.tv.main
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.v2ray.ang.ui.mobile.compose.AppDivider
+import net.ragiljarvis.lara.ui.mobile.compose.AppDivider
 
 @Composable
 internal fun MainTvStatusBar(displayText: String, testDisplayText: String) {

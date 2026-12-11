@@ -1,12 +1,12 @@
-package com.v2ray.ang.ui.mobile.base
+package net.ragiljarvis.lara.ui.mobile.base
 
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.Composable
-import com.v2ray.ang.handler.AppLocaleManager
-import com.v2ray.ang.ui.mobile.compose.AppTheme
+import net.ragiljarvis.lara.handler.AppLocaleManager
+import net.ragiljarvis.lara.ui.mobile.compose.AppTheme
 
 abstract class BaseComponentActivity : AppCompatActivity() {
 

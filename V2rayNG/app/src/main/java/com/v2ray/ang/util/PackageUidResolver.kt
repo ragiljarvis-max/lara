@@ -1,8 +1,8 @@
-package com.v2ray.ang.util
+package net.ragiljarvis.lara.util
 
 import android.content.Context
 import android.content.pm.PackageManager
-import com.v2ray.ang.AppConfig
+import net.ragiljarvis.lara.AppConfig
 import java.util.concurrent.ConcurrentHashMap
 
 object PackageUidResolver {

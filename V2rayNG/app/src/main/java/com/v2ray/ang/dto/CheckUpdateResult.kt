@@ -1,4 +1,4 @@
-package com.v2ray.ang.dto
+package net.ragiljarvis.lara.dto
 
 data class CheckUpdateResult(
     val hasUpdate: Boolean,

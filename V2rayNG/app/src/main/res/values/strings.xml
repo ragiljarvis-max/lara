@@ -304,17 +304,11 @@
     <string name="summary_pref_group_all_display">Combine profiles from every subscription group in one tab.</string>
 
     <!-- AboutActivity -->
-    <string name="title_pref_feedback">Feedback</string>
     <string name="summary_pref_feedback">Suggest improvements or report bugs on GitHub</string>
     <string name="summary_pref_tg_group">Join the Telegram group</string>
     <string name="toast_tg_app_not_found">Telegram app not found</string>
-    <string name="title_privacy_policy">Privacy policy</string>
     <string name="title_qr_code">QR code</string>
     <string name="title_about">About</string>
-    <string name="title_source_code">Source code</string>
-    <string name="title_oss_license">Open-source licenses</string>
-    <string name="title_translators">Translators</string>
-    <string name="title_tg_channel">Telegram channel</string>
 
     <string name="title_pref_promotion">Promotion</string>
 
@@ -326,7 +320,6 @@
     <string name="title_outbound_domain_resolve_method">Outbound domain resolution</string>
     <string name="title_mode">Mode</string>
     <string name="title_mode_help">Click me for more help</string>
-    <string name="title_language">Language</string>
     <string name="title_ui_settings">UI settings</string>
     <string name="title_pref_ui_mode_night">UI mode settings</string>
     <string name="title_pref_dynamic_color">Enable dynamic color</string>
@@ -600,4 +593,31 @@
     <string name="action_more">More</string>
     <string name="action_clear">Clear</string>
     <string name="connection_connected_tv">Connected</string>
+
+    <!-- User-defined groups (mobile main) -->
+    <string name="title_create_group">Create group</string>
+    <string name="title_rename_group">Rename group</string>
+    <string name="title_delete_group">Delete group</string>
+    <string name="title_move_to_group">Move to group</string>
+    <string name="title_clone_to_group">Clone to group</string>
+    <string name="title_add_subgroup">Add sub-group</string>
+    <string name="title_select_group">Select group</string>
+    <string name="title_group_name">Group name</string>
+    <string name="confirm_delete_group">Delete this group? Configs stay in their subscription.</string>
+    <string name="acc_expand_group">Expand group</string>
+    <string name="acc_collapse_group">Collapse group</string>
+    <string name="acc_ping_all_in_group">Ping all in group</string>
+    <string name="acc_add_subgroup">Add sub-group</string>
+    <string name="acc_edit_group">Edit group</string>
+
+    <!-- Protocol filter (mobile main) -->
+    <string name="title_filter_protocol">Protocol</string>
+    <string name="filter_protocol_all">All</string>
+
+    <!-- Config expiry label (mobile main card) -->
+    <string name="server_lab_expiry">Expiry</string>
+    <string name="expiry_none">No expiry</string>
+    <string name="expiry_label_expired">Expired</string>
+    <string name="expiry_label_soon">Expiring soon</string>
+    <string name="action_clear_expiry">Clear expiry</string>
 </resources>

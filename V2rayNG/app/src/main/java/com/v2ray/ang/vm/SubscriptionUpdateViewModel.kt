@@ -1,16 +1,16 @@
-package com.v2ray.ang.vm
+package net.ragiljarvis.lara.vm
 
 import android.app.Application
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.SubscriptionUpdateMessage
-import com.v2ray.ang.dto.SubscriptionUpdateResult
-import com.v2ray.ang.dto.entities.SubscriptionCache
-import com.v2ray.ang.handler.AngConfigManager
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.SettingsChangeManager
-import com.v2ray.ang.helper.MessageHelper
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.SubscriptionUpdateMessage
+import net.ragiljarvis.lara.dto.SubscriptionUpdateResult
+import net.ragiljarvis.lara.dto.entities.SubscriptionCache
+import net.ragiljarvis.lara.handler.AngConfigManager
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.SettingsChangeManager
+import net.ragiljarvis.lara.helper.MessageHelper
+import net.ragiljarvis.lara.util.LogUtil
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

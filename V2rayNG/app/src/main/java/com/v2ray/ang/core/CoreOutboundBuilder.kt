@@ -1,19 +1,19 @@
-package com.v2ray.ang.core
+package net.ragiljarvis.lara.core
 
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.dto.V2rayConfig.OutboundBean
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.enums.NetworkType
-import com.v2ray.ang.extension.isNotNullEmpty
-import com.v2ray.ang.extension.nullIfBlank
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.util.HttpUtil
-import com.v2ray.ang.util.JsonUtil
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.dto.V2rayConfig.OutboundBean
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.enums.NetworkType
+import net.ragiljarvis.lara.extension.isNotNullEmpty
+import net.ragiljarvis.lara.extension.nullIfBlank
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.util.HttpUtil
+import net.ragiljarvis.lara.util.JsonUtil
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.util.Utils
 
 /**
  * Centralizes ProfileItem -> OutboundBean conversion.

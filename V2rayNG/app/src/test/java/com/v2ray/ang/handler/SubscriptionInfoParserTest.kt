@@ -1,6 +1,6 @@
-package com.v2ray.ang.handler
+package net.ragiljarvis.lara.handler
 
-import com.v2ray.ang.dto.entities.SubscriptionUsageInfo
+import net.ragiljarvis.lara.dto.entities.SubscriptionUsageInfo
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull

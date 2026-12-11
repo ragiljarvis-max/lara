@@ -1,4 +1,4 @@
-package com.v2ray.ang.handler
+package net.ragiljarvis.lara.handler
 
 import android.app.Notification
 import android.app.NotificationManager
@@ -10,15 +10,15 @@ import android.graphics.Color
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.core.CoreServiceManager
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.extension.delay
-import com.v2ray.ang.extension.toSpeedString
-import com.v2ray.ang.helper.NotificationHelper
-import com.v2ray.ang.ui.mobile.main.MainActivity
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.core.CoreServiceManager
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.extension.delay
+import net.ragiljarvis.lara.extension.toSpeedString
+import net.ragiljarvis.lara.helper.NotificationHelper
+import net.ragiljarvis.lara.ui.mobile.main.MainActivity
+import net.ragiljarvis.lara.util.LogUtil
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

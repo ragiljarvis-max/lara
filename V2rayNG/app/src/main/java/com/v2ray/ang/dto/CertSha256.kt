@@ -1,4 +1,4 @@
-package com.v2ray.ang.dto
+package net.ragiljarvis.lara.dto
 
 data class CertSha256Request(
     val address: String = "",

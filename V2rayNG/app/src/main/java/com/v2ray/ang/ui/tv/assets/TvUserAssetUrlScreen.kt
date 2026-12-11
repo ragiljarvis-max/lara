@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.assets
+package net.ragiljarvis.lara.ui.tv.assets
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,16 +33,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.AssetUrlItem
-import com.v2ray.ang.ui.tv.compose.TvDeleteConfirmDialog
-import com.v2ray.ang.ui.tv.compose.TvFormTextField
-import com.v2ray.ang.ui.tv.compose.TvIconButton
-import com.v2ray.ang.ui.tv.compose.dpadTopBarFocusNavigation
-import com.v2ray.ang.ui.tv.compose.recordTvEditorState
-import com.v2ray.ang.ui.tv.compose.rememberTvTextFieldState
-import com.v2ray.ang.ui.tv.compose.requestFocusWhenReady
-import com.v2ray.ang.ui.tv.compose.tvFormImeClearance
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.AssetUrlItem
+import net.ragiljarvis.lara.ui.tv.compose.TvDeleteConfirmDialog
+import net.ragiljarvis.lara.ui.tv.compose.TvFormTextField
+import net.ragiljarvis.lara.ui.tv.compose.TvIconButton
+import net.ragiljarvis.lara.ui.tv.compose.dpadTopBarFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.recordTvEditorState
+import net.ragiljarvis.lara.ui.tv.compose.rememberTvTextFieldState
+import net.ragiljarvis.lara.ui.tv.compose.requestFocusWhenReady
+import net.ragiljarvis.lara.ui.tv.compose.tvFormImeClearance
 
 private enum class SourceControl { Back, Save, Delete, Remarks, Url }
 

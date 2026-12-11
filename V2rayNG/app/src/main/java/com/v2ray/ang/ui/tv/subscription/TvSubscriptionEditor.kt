@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.subscription
+package net.ragiljarvis.lara.ui.tv.subscription
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -50,21 +50,21 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.SubscriptionItem
-import com.v2ray.ang.extension.toLongEx
-import com.v2ray.ang.ui.tv.compose.TvDeleteConfirmDialog
-import com.v2ray.ang.ui.tv.compose.TvFormTextField
-import com.v2ray.ang.ui.tv.compose.TvIconButton
-import com.v2ray.ang.ui.tv.compose.TvSearchableOptionsDialog
-import com.v2ray.ang.ui.tv.compose.dpadFocusOutline
-import com.v2ray.ang.ui.tv.compose.dpadTopBarFocusNavigation
-import com.v2ray.ang.ui.tv.compose.recordTvEditorState
-import com.v2ray.ang.ui.tv.compose.rememberTvTextFieldState
-import com.v2ray.ang.ui.tv.compose.requestFocusWhenReady
-import com.v2ray.ang.ui.tv.compose.tvFormImeClearance
-import com.v2ray.ang.vm.SubscriptionEditError
-import com.v2ray.ang.vm.invalidSettings
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.SubscriptionItem
+import net.ragiljarvis.lara.extension.toLongEx
+import net.ragiljarvis.lara.ui.tv.compose.TvDeleteConfirmDialog
+import net.ragiljarvis.lara.ui.tv.compose.TvFormTextField
+import net.ragiljarvis.lara.ui.tv.compose.TvIconButton
+import net.ragiljarvis.lara.ui.tv.compose.TvSearchableOptionsDialog
+import net.ragiljarvis.lara.ui.tv.compose.dpadFocusOutline
+import net.ragiljarvis.lara.ui.tv.compose.dpadTopBarFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.recordTvEditorState
+import net.ragiljarvis.lara.ui.tv.compose.rememberTvTextFieldState
+import net.ragiljarvis.lara.ui.tv.compose.requestFocusWhenReady
+import net.ragiljarvis.lara.ui.tv.compose.tvFormImeClearance
+import net.ragiljarvis.lara.vm.SubscriptionEditError
+import net.ragiljarvis.lara.vm.invalidSettings
 
 private enum class Control { Back, Save, Delete, Remarks, Url, UserAgent, Headers, Filter, Enable, AutoUpdate, Interval, Insecure, Entry, EntryClear, Exit, ExitClear }
 

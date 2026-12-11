@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile
+package net.ragiljarvis.lara.ui.mobile
 
 import android.content.Intent
 import android.os.Bundle
@@ -65,13 +65,13 @@ import com.google.zxing.DecodeHintType
 import com.google.zxing.MultiFormatReader
 import com.google.zxing.PlanarYUVLuminanceSource
 import com.google.zxing.common.HybridBinarizer
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.enums.PermissionType
-import com.v2ray.ang.ui.mobile.base.HelperBaseComponentActivity
-import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.vm.ScannerViewModel
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.enums.PermissionType
+import net.ragiljarvis.lara.ui.mobile.base.HelperBaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.compose.AppTopBar
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.vm.ScannerViewModel
 import kotlinx.coroutines.launch
 import java.nio.ByteBuffer
 import java.util.concurrent.Executors

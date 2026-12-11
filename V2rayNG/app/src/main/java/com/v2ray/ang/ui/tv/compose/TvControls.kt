@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.compose
+package net.ragiljarvis.lara.ui.tv.compose
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -49,7 +49,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.v2ray.ang.R
+import net.ragiljarvis.lara.R
 
 private const val TV_FOCUS_EXPANSION_DURATION_MILLIS = 100
 

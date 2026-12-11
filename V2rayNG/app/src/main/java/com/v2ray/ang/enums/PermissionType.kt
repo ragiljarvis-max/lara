@@ -1,10 +1,10 @@
-package com.v2ray.ang.enums
+package net.ragiljarvis.lara.enums
 
 import android.Manifest
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.annotation.StringRes
-import com.v2ray.ang.R
+import net.ragiljarvis.lara.R
 
 /**
  * Permission types used in the app, handling API level differences.

@@ -1,9 +1,9 @@
-package com.v2ray.ang.ui.main
+package net.ragiljarvis.lara.ui.main
 
-import com.v2ray.ang.ui.mobile.main.component.MainMoreMenuAction
-import com.v2ray.ang.ui.mobile.main.component.ServerMenuAction
-import com.v2ray.ang.ui.mobile.main.component.serverMenuActions
-import com.v2ray.ang.ui.tv.main.tvMoreMenuActions
+import net.ragiljarvis.lara.ui.mobile.main.component.MainMoreMenuAction
+import net.ragiljarvis.lara.ui.mobile.main.component.ServerMenuAction
+import net.ragiljarvis.lara.ui.mobile.main.component.serverMenuActions
+import net.ragiljarvis.lara.ui.tv.main.tvMoreMenuActions
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 

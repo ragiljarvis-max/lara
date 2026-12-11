@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile
+package net.ragiljarvis.lara.ui.mobile
 
 import android.content.ClipData
 import android.content.Intent
@@ -39,14 +39,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.ui.mobile.compose.ItemDivider
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsBottomPadding
-import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
-import com.v2ray.ang.util.Utils
-import com.v2ray.ang.vm.LogcatViewModel
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.compose.AppTopBar
+import net.ragiljarvis.lara.ui.mobile.compose.ItemDivider
+import net.ragiljarvis.lara.ui.mobile.compose.NavigationBarsBottomPadding
+import net.ragiljarvis.lara.ui.mobile.compose.verticalScrollbar
+import net.ragiljarvis.lara.util.Utils
+import net.ragiljarvis.lara.vm.LogcatViewModel
 import kotlinx.coroutines.launch
 
 class LogcatActivity : BaseComponentActivity() {

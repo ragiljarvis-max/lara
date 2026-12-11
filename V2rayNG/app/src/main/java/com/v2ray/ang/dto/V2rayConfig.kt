@@ -1,9 +1,9 @@
-package com.v2ray.ang.dto
+package net.ragiljarvis.lara.dto
 
 import com.google.gson.JsonObject
 import com.google.gson.annotations.SerializedName
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.enums.EConfigType
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.enums.EConfigType
 
 data class V2rayConfig(
     var remarks: String? = null,

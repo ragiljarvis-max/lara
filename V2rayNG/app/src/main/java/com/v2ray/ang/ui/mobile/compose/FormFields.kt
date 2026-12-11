@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile.compose
+package net.ragiljarvis.lara.ui.mobile.compose
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth

@@ -1,10 +1,10 @@
-package com.v2ray.ang.ui.userasset
+package net.ragiljarvis.lara.ui.userasset
 
 import android.app.Application
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.dto.entities.AssetUrlCache
-import com.v2ray.ang.dto.entities.AssetUrlItem
-import com.v2ray.ang.vm.UserAssetViewModel
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.dto.entities.AssetUrlCache
+import net.ragiljarvis.lara.dto.entities.AssetUrlItem
+import net.ragiljarvis.lara.vm.UserAssetViewModel
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse

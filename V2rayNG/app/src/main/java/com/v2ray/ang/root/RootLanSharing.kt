@@ -1,8 +1,8 @@
-package com.v2ray.ang.root
+package net.ragiljarvis.lara.root
 
 import android.content.Context
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.handler.MmkvManager
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.handler.MmkvManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

@@ -1,9 +1,9 @@
-package com.v2ray.ang.handler
+package net.ragiljarvis.lara.handler
 
 import android.util.Log
 import com.tencent.mmkv.MMKV
-import com.v2ray.ang.dto.entities.SubscriptionItem
-import com.v2ray.ang.util.JsonUtil
+import net.ragiljarvis.lara.dto.entities.SubscriptionItem
+import net.ragiljarvis.lara.util.JsonUtil
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.BeforeEach

@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile.compose
+package net.ragiljarvis.lara.ui.mobile.compose
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -52,10 +52,10 @@ import androidx.compose.ui.zIndex
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import com.v2ray.ang.extension.delay
-import com.v2ray.ang.handler.AppNotificationData
-import com.v2ray.ang.handler.AppNotificationManager
-import com.v2ray.ang.handler.AppNotificationType
+import net.ragiljarvis.lara.extension.delay
+import net.ragiljarvis.lara.handler.AppNotificationData
+import net.ragiljarvis.lara.handler.AppNotificationManager
+import net.ragiljarvis.lara.handler.AppNotificationType
 
 val LocalAppNotification = staticCompositionLocalOf<AppNotificationManager> {
     AppNotificationManager

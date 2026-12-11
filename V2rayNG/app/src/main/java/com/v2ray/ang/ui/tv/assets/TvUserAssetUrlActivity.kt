@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.assets
+package net.ragiljarvis.lara.ui.tv.assets
 
 import android.os.Bundle
 import androidx.activity.viewModels
@@ -12,14 +12,14 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.AssetUrlItem
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.util.Utils
-import com.v2ray.ang.vm.UserAssetUrlViewModel
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.AssetUrlItem
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.util.Utils
+import net.ragiljarvis.lara.vm.UserAssetUrlViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

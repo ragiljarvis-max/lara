@@ -1,11 +1,11 @@
-package com.v2ray.ang.helper
+package net.ragiljarvis.lara.helper
 
 import android.app.Activity
 import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import com.v2ray.ang.ui.mobile.ScannerActivity
+import net.ragiljarvis.lara.ui.mobile.ScannerActivity
 
 /**
  * Helper for scanning QR codes.

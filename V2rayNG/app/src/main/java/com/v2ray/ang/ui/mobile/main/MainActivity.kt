@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile.main
+package net.ragiljarvis.lara.ui.mobile.main
 
 import android.content.Intent
 import android.net.VpnService
@@ -9,43 +9,43 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.core.LauncherManager
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.enums.PermissionType
-import com.v2ray.ang.extension.toast
-import com.v2ray.ang.handler.SettingsChangeManager
-import com.v2ray.ang.handler.SettingsManager
-import com.v2ray.ang.ui.mobile.AboutActivity
-import com.v2ray.ang.ui.mobile.BackupActivity
-import com.v2ray.ang.ui.mobile.CheckUpdateActivity
-import com.v2ray.ang.ui.mobile.LogcatActivity
-import com.v2ray.ang.ui.mobile.PerAppProxyActivity
-import com.v2ray.ang.ui.mobile.RoutingSettingActivity
-import com.v2ray.ang.ui.mobile.SettingsActivity
-import com.v2ray.ang.ui.mobile.SubSettingActivity
-import com.v2ray.ang.ui.mobile.UserAssetActivity
-import com.v2ray.ang.ui.mobile.base.HelperBaseComponentActivity
-import com.v2ray.ang.ui.mobile.main.component.MainDestination
-import com.v2ray.ang.ui.mobile.main.component.MainScreen
-import com.v2ray.ang.ui.mobile.server.ProfileEditorResult
-import com.v2ray.ang.ui.mobile.server.ServerCustomConfigActivity
-import com.v2ray.ang.ui.mobile.server.ServerGroupActivity
-import com.v2ray.ang.ui.mobile.server.ServerHttpActivity
-import com.v2ray.ang.ui.mobile.server.ServerHysteria2Activity
-import com.v2ray.ang.ui.mobile.server.ServerMasqueActivity
-import com.v2ray.ang.ui.mobile.server.ServerProxyChainActivity
-import com.v2ray.ang.ui.mobile.server.ServerShadowsocksActivity
-import com.v2ray.ang.ui.mobile.server.ServerSocksActivity
-import com.v2ray.ang.ui.mobile.server.ServerTrojanActivity
-import com.v2ray.ang.ui.mobile.server.ServerVlessActivity
-import com.v2ray.ang.ui.mobile.server.ServerVmessActivity
-import com.v2ray.ang.ui.mobile.server.ServerWireguardActivity
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.util.Utils
-import com.v2ray.ang.vm.MainViewModel
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.core.LauncherManager
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.enums.PermissionType
+import net.ragiljarvis.lara.extension.toast
+import net.ragiljarvis.lara.handler.SettingsChangeManager
+import net.ragiljarvis.lara.handler.SettingsManager
+import net.ragiljarvis.lara.ui.mobile.AboutActivity
+import net.ragiljarvis.lara.ui.mobile.BackupActivity
+import net.ragiljarvis.lara.ui.mobile.CheckUpdateActivity
+import net.ragiljarvis.lara.ui.mobile.LogcatActivity
+import net.ragiljarvis.lara.ui.mobile.PerAppProxyActivity
+import net.ragiljarvis.lara.ui.mobile.RoutingSettingActivity
+import net.ragiljarvis.lara.ui.mobile.SettingsActivity
+import net.ragiljarvis.lara.ui.mobile.SubSettingActivity
+import net.ragiljarvis.lara.ui.mobile.UserAssetActivity
+import net.ragiljarvis.lara.ui.mobile.base.HelperBaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.main.component.MainDestination
+import net.ragiljarvis.lara.ui.mobile.main.component.MainScreen
+import net.ragiljarvis.lara.ui.mobile.server.ProfileEditorResult
+import net.ragiljarvis.lara.ui.mobile.server.ServerCustomConfigActivity
+import net.ragiljarvis.lara.ui.mobile.server.ServerGroupActivity
+import net.ragiljarvis.lara.ui.mobile.server.ServerHttpActivity
+import net.ragiljarvis.lara.ui.mobile.server.ServerHysteria2Activity
+import net.ragiljarvis.lara.ui.mobile.server.ServerMasqueActivity
+import net.ragiljarvis.lara.ui.mobile.server.ServerProxyChainActivity
+import net.ragiljarvis.lara.ui.mobile.server.ServerShadowsocksActivity
+import net.ragiljarvis.lara.ui.mobile.server.ServerSocksActivity
+import net.ragiljarvis.lara.ui.mobile.server.ServerTrojanActivity
+import net.ragiljarvis.lara.ui.mobile.server.ServerVlessActivity
+import net.ragiljarvis.lara.ui.mobile.server.ServerVmessActivity
+import net.ragiljarvis.lara.ui.mobile.server.ServerWireguardActivity
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.util.Utils
+import net.ragiljarvis.lara.vm.MainViewModel
 
 open class MainActivity : HelperBaseComponentActivity() {
 
@@ -215,7 +215,7 @@ open class MainActivity : HelperBaseComponentActivity() {
                 putExtra("createConfigType", createConfigType)
             }
         }.apply {
-            putExtra("subscriptionId", mainViewModel.uiState.value.selectedGroupId)
+            putExtra("subscriptionId", mainViewModel.resolveImportTargetSubscriptionId())
         }
         profileEditorLauncher.launch(intent)
     }
@@ -261,7 +261,7 @@ open class MainActivity : HelperBaseComponentActivity() {
             putExtra("guid", guid)
             putExtra("isRunning", mainViewModel.uiState.value.isRunning)
             putExtra("createConfigType", profile.configType.value)
-            putExtra("subscriptionId", mainViewModel.uiState.value.selectedGroupId)
+            putExtra("subscriptionId", mainViewModel.resolveImportTargetSubscriptionId())
         }
         profileEditorLauncher.launch(intent)
     }

@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.main
+package net.ragiljarvis.lara.ui.tv.main
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -41,21 +41,21 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.compose.colorFabActive
-import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
-import com.v2ray.ang.ui.mobile.main.MainAction
-import com.v2ray.ang.ui.mobile.main.component.ImportMenuAction
-import com.v2ray.ang.ui.mobile.main.component.MainMoreMenuAction
-import com.v2ray.ang.ui.tv.compose.DpadHorizontalDirection
-import com.v2ray.ang.ui.tv.compose.TvIconButton
-import com.v2ray.ang.ui.tv.compose.TvTopBarSearchField
-import com.v2ray.ang.ui.tv.compose.adjacentDpadFocusTarget
-import com.v2ray.ang.ui.tv.compose.dpadFocusOutline
-import com.v2ray.ang.ui.tv.compose.dpadOrderedFocusNavigation
-import com.v2ray.ang.ui.tv.compose.dpadPopupHorizontalNavigation
-import com.v2ray.ang.ui.tv.compose.dpadTopBarFocusNavigation
-import com.v2ray.ang.ui.tv.compose.dpadVerticalFocusNavigation
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.ui.mobile.compose.colorFabActive
+import net.ragiljarvis.lara.ui.mobile.compose.verticalScrollbar
+import net.ragiljarvis.lara.ui.mobile.main.MainAction
+import net.ragiljarvis.lara.ui.mobile.main.component.ImportMenuAction
+import net.ragiljarvis.lara.ui.mobile.main.component.MainMoreMenuAction
+import net.ragiljarvis.lara.ui.tv.compose.DpadHorizontalDirection
+import net.ragiljarvis.lara.ui.tv.compose.TvIconButton
+import net.ragiljarvis.lara.ui.tv.compose.TvTopBarSearchField
+import net.ragiljarvis.lara.ui.tv.compose.adjacentDpadFocusTarget
+import net.ragiljarvis.lara.ui.tv.compose.dpadFocusOutline
+import net.ragiljarvis.lara.ui.tv.compose.dpadOrderedFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.dpadPopupHorizontalNavigation
+import net.ragiljarvis.lara.ui.tv.compose.dpadTopBarFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.dpadVerticalFocusNavigation
 
 internal val tvMoreMenuActions = MainMoreMenuAction.entries - setOf(MainMoreMenuAction.RestartService, MainMoreMenuAction.DeleteAll, MainMoreMenuAction.UpdateSubscriptionsMore)
 

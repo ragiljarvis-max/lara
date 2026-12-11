@@ -1,6 +1,6 @@
-package com.v2ray.ang.handler
+package net.ragiljarvis.lara.handler
 
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.util.Utils
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 

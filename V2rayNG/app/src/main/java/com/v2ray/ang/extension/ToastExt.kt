@@ -1,8 +1,8 @@
-package com.v2ray.ang.extension
+package net.ragiljarvis.lara.extension
 
 import android.content.Context
-import com.v2ray.ang.handler.AppNotificationManager
-import com.v2ray.ang.handler.AppNotificationType
+import net.ragiljarvis.lara.handler.AppNotificationManager
+import net.ragiljarvis.lara.handler.AppNotificationType
 
 private fun dispatchMessage(
     message: CharSequence,

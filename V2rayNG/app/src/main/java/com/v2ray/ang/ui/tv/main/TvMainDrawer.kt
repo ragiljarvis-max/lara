@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.main
+package net.ragiljarvis.lara.ui.tv.main
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -50,16 +50,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.NavigationDrawerScope
-import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.compose.AppDivider
-import com.v2ray.ang.ui.mobile.compose.LocalDarkTheme
-import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
-import com.v2ray.ang.ui.mobile.main.component.MainDestination
-import com.v2ray.ang.ui.mobile.main.component.drawerItems
-import com.v2ray.ang.ui.mobile.main.component.primaryDrawerItems
-import com.v2ray.ang.ui.tv.compose.dpadLogicalHorizontalNavigation
-import com.v2ray.ang.ui.tv.compose.dpadVerticalFocusNavigation
-import com.v2ray.ang.ui.tv.compose.requestFocusWhenReady
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.ui.mobile.compose.AppDivider
+import net.ragiljarvis.lara.ui.mobile.compose.LocalDarkTheme
+import net.ragiljarvis.lara.ui.mobile.compose.verticalScrollbar
+import net.ragiljarvis.lara.ui.mobile.main.component.MainDestination
+import net.ragiljarvis.lara.ui.mobile.main.component.drawerItems
+import net.ragiljarvis.lara.ui.mobile.main.component.primaryDrawerItems
+import net.ragiljarvis.lara.ui.tv.compose.dpadLogicalHorizontalNavigation
+import net.ragiljarvis.lara.ui.tv.compose.dpadVerticalFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.requestFocusWhenReady
 import androidx.tv.material3.DrawerState as TvDrawerState
 import androidx.tv.material3.DrawerValue as TvDrawerValue
 import androidx.tv.material3.ListItem as TvListItem

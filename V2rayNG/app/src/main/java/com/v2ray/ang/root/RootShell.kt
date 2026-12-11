@@ -1,8 +1,8 @@
-package com.v2ray.ang.root
+package net.ragiljarvis.lara.root
 
 import android.content.Context
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.util.LogUtil
 import java.io.File
 
 /**

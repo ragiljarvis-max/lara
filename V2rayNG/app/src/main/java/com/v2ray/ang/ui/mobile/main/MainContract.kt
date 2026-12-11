@@ -1,12 +1,46 @@
-package com.v2ray.ang.ui.mobile.main
+package net.ragiljarvis.lara.ui.mobile.main
 
 import android.graphics.Bitmap
-import com.v2ray.ang.dto.ConnectionTestResult
-import com.v2ray.ang.dto.GroupMapItem
-import com.v2ray.ang.dto.LocateTarget
-import com.v2ray.ang.dto.RealPingResult
-import com.v2ray.ang.dto.entities.ProfileItem
+import net.ragiljarvis.lara.dto.ConnectionTestResult
+import net.ragiljarvis.lara.dto.LocateTarget
+import net.ragiljarvis.lara.dto.RealPingResult
+import net.ragiljarvis.lara.dto.UserGroupItem
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.EConfigType
 import java.util.UUID
+
+/**
+ * Protocol filter for the main card list. Complex profiles (policy group, proxy chain, raw custom)
+ * are bucketed under [Other] so they stay reachable while a protocol is selected.
+ */
+enum class ProtocolFilterOption(val matches: (EConfigType) -> Boolean) {
+    All({ true }),
+    VMESS({ it == EConfigType.VMESS }),
+    VLESS({ it == EConfigType.VLESS }),
+    TROJAN({ it == EConfigType.TROJAN }),
+    SHADOWSOCKS({ it == EConfigType.SHADOWSOCKS }),
+    HYSTERIA2({ it == EConfigType.HYSTERIA2 }),
+    WIREGUARD({ it == EConfigType.WIREGUARD }),
+    HTTP({ it == EConfigType.HTTP }),
+    SOCKS({ it == EConfigType.SOCKS }),
+    MASQUE({ it == EConfigType.MASQUE }),
+    Other({ it in COMPLEX_CONFIG_TYPES });
+
+    companion object {
+        val COMPLEX_CONFIG_TYPES = setOf(
+            EConfigType.CUSTOM,
+            EConfigType.CUSTOM_OUTBOUND,
+            EConfigType.POLICYGROUP,
+            EConfigType.PROXYCHAIN,
+        )
+
+        fun from(configType: EConfigType?): ProtocolFilterOption =
+            entries.firstOrNull { it != All && it.matches(configType ?: EConfigType.CUSTOM) } ?: Other
+
+        fun fromName(name: String?): ProtocolFilterOption =
+            entries.firstOrNull { it.name == name } ?: All
+    }
+}
 
 /** Locale-neutral state formatted only when it reaches the main UI. */
 sealed interface MainStatus {
@@ -21,13 +55,15 @@ sealed interface MainStatus {
  * Main UI state
  */
 data class MainUiState(
-    val groups: List<GroupMapItem> = emptyList(),
+    val groups: List<UserGroupItem> = emptyList(),
     val selectedGroupId: String = "",
     val selectedGuid: String? = null,
     val isRunning: Boolean = false,
     val isTesting: Boolean = false,
     val status: MainStatus = MainStatus.Disconnected,
     val searchQuery: String = "",
+    /** Protocol filter for the card list; [ProtocolFilterOption.All] means unfiltered. */
+    val protocolFilter: ProtocolFilterOption = ProtocolFilterOption.All,
     val locateTarget: LocateTarget? = null,
     val confirmRemove: Boolean = false,
     val doubleColumnDisplay: Boolean = false,
@@ -63,6 +99,7 @@ sealed interface MainAction {
     data class RemoveServer(val guid: String) : MainAction
     data class EditServer(val guid: String, val profile: ProfileItem) : MainAction
     data class Search(val query: String) : MainAction
+    data class FilterProtocol(val option: ProtocolFilterOption) : MainAction
     data class ShareQRCode(val guid: String) : MainAction
     data class ShareClipboard(val guid: String) : MainAction
     data class ShareFullContent(val guid: String) : MainAction
@@ -73,6 +110,15 @@ sealed interface MainAction {
     data class LocateHandled(val target: LocateTarget) : MainAction
     data class MoveServer(val groupId: String, val fromGuid: String, val toGuid: String) : MainAction
     data object Exit : MainAction
+
+    // ----- User-defined groups -----
+    data class CreateGroup(val name: String, val parentId: String = "") : MainAction
+    data class RenameGroup(val groupId: String, val name: String) : MainAction
+    data class DeleteGroup(val groupId: String) : MainAction
+    data class ToggleGroupCollapsed(val groupId: String) : MainAction
+    data class MoveServerToGroup(val serverGuid: String, val groupId: String) : MainAction
+    data class CloneServerToGroup(val serverGuid: String, val groupId: String) : MainAction
+    data class PingAllInGroup(val groupId: String) : MainAction
 }
 
 /**

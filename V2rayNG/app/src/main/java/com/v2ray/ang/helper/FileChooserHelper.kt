@@ -1,4 +1,4 @@
-package com.v2ray.ang.helper
+package net.ragiljarvis.lara.helper
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -7,10 +7,10 @@ import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.extension.toast
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.extension.toast
+import net.ragiljarvis.lara.util.LogUtil
 
 /**
  * Helper for choosing and creating files using Android Storage Access Framework.

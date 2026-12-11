@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.compose
+package net.ragiljarvis.lara.ui.tv.compose
 
 import android.view.KeyEvent
 import androidx.compose.foundation.clickable
@@ -40,7 +40,7 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
-import com.v2ray.ang.R
+import net.ragiljarvis.lara.R
 import kotlinx.coroutines.flow.first
 
 @Composable

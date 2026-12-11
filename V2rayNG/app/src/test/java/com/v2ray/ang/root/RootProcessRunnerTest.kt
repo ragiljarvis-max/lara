@@ -1,4 +1,4 @@
-package com.v2ray.ang.root
+package net.ragiljarvis.lara.root
 
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test

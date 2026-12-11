@@ -1,7 +1,7 @@
-package com.v2ray.ang.handler
+package net.ragiljarvis.lara.handler
 
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.extension.isGroupType
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.extension.isGroupType
 
 internal object ProfileReplacement {
 

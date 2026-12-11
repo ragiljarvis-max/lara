@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.subscription
+package net.ragiljarvis.lara.ui.tv.subscription
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
@@ -29,16 +29,16 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.SubscriptionCache
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.ui.tv.compose.TvDialogButton
-import com.v2ray.ang.ui.tv.compose.dpadFocusOutline
-import com.v2ray.ang.ui.tv.compose.dpadOrderedFocusNavigation
-import com.v2ray.ang.ui.tv.compose.dpadVerticalFocusNavigation
-import com.v2ray.ang.ui.tv.compose.rememberDpadFocusTargets
-import com.v2ray.ang.ui.tv.compose.requestFocusWhenReady
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.SubscriptionCache
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.ui.tv.compose.TvDialogButton
+import net.ragiljarvis.lara.ui.tv.compose.dpadFocusOutline
+import net.ragiljarvis.lara.ui.tv.compose.dpadOrderedFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.dpadVerticalFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.rememberDpadFocusTargets
+import net.ragiljarvis.lara.ui.tv.compose.requestFocusWhenReady
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

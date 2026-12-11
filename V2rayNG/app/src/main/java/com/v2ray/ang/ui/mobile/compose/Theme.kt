@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile.compose
+package net.ragiljarvis.lara.ui.mobile.compose
 
 import android.app.Activity
 import android.os.Build
@@ -21,9 +21,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.handler.AppNotificationManager
-import com.v2ray.ang.handler.MmkvManager
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.handler.AppNotificationManager
+import net.ragiljarvis.lara.handler.MmkvManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

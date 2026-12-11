@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui
+package net.ragiljarvis.lara.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -7,10 +7,10 @@ import androidx.compose.runtime.Composable
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.ui.mobile.main.MainActivity
-import com.v2ray.ang.vm.UrlSchemeViewModel
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.main.MainActivity
+import net.ragiljarvis.lara.vm.UrlSchemeViewModel
 import kotlinx.coroutines.launch
 
 class UrlSchemeActivity : BaseComponentActivity() {

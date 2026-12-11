@@ -1,9 +1,9 @@
-package com.v2ray.ang.util
+package net.ragiljarvis.lara.util
 
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.AppConfig.LOOPBACK
-import com.v2ray.ang.BuildConfig
-import com.v2ray.ang.dto.UrlContentRequest
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.AppConfig.LOOPBACK
+import net.ragiljarvis.lara.BuildConfig
+import net.ragiljarvis.lara.dto.UrlContentRequest
 import okhttp3.Credentials
 import okhttp3.Headers
 import okhttp3.HttpUrl.Companion.toHttpUrl

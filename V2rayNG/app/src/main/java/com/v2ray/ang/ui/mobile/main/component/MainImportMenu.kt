@@ -1,15 +1,15 @@
-package com.v2ray.ang.ui.mobile.main.component
+package net.ragiljarvis.lara.ui.mobile.main.component
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.extension.isComplexType
-import com.v2ray.ang.ui.mobile.compose.AppDropdownMenuItems
-import com.v2ray.ang.ui.mobile.compose.SelectListDialog
-import com.v2ray.ang.ui.mobile.main.MainAction
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.extension.isComplexType
+import net.ragiljarvis.lara.ui.mobile.compose.AppDropdownMenuItems
+import net.ragiljarvis.lara.ui.mobile.compose.SelectListDialog
+import net.ragiljarvis.lara.ui.mobile.main.MainAction
 
 internal enum class ImportMenuAction(@StringRes val labelRes: Int, val action: MainAction) {
     QRCode(R.string.menu_item_import_config_qrcode, MainAction.ImportQRcode),
@@ -29,6 +29,7 @@ internal enum class ImportMenuAction(@StringRes val labelRes: Int, val action: M
 }
 
 enum class MainMoreMenuAction(@StringRes val labelRes: Int) {
+    CreateGroup(R.string.title_create_group),
     RestartService(R.string.title_service_restart),
     DeleteAll(R.string.title_del_all_config),
     DeleteDuplicate(R.string.title_del_duplicate_config),
@@ -51,6 +52,8 @@ internal enum class ServerMenuAction(
     ShareClipboard(R.string.share_method_clipboard, isShareAction = true, supportsComplexProfiles = false),
     ShareFullContent(R.string.share_method_full_content, isShareAction = true, supportsComplexProfiles = true),
     Edit(R.string.action_edit, isShareAction = false, supportsComplexProfiles = true),
+    MoveToGroup(R.string.title_move_to_group, isShareAction = false, supportsComplexProfiles = true),
+    CloneToGroup(R.string.title_clone_to_group, isShareAction = false, supportsComplexProfiles = true),
     Delete(R.string.action_delete, isShareAction = false, supportsComplexProfiles = true),
 }
 
@@ -83,6 +86,7 @@ fun ShareMethodDialog(
     onDismiss: () -> Unit,
     onAction: (MainAction) -> Unit,
     onRemove: (String, String) -> Unit,
+    onPickTargetGroup: (String, Boolean) -> Unit,
 ) {
     val menuActions = serverMenuActions(
         isComplexProfile = profile.configType.isComplexType(),
@@ -93,18 +97,27 @@ fun ShareMethodDialog(
         optionText = { stringResource(it.labelRes) },
         onSelected = { action ->
             onDismiss()
-            action.dispatch(guid, profile, onAction, onRemove)
+            action.dispatch(guid, profile, onAction, onRemove, onPickTargetGroup)
         },
         onDismiss = onDismiss
     )
 }
 
-internal fun ServerMenuAction.dispatch(guid: String, profile: ProfileItem, onAction: (MainAction) -> Unit, onRemove: (String, String) -> Unit) {
+internal fun ServerMenuAction.dispatch(
+    guid: String,
+    profile: ProfileItem,
+    onAction: (MainAction) -> Unit,
+    onRemove: (String, String) -> Unit,
+    onPickTargetGroup: (String, Boolean) -> Unit,
+) {
     when (this) {
         ServerMenuAction.ShareQRCode -> onAction(MainAction.ShareQRCode(guid))
         ServerMenuAction.ShareClipboard -> onAction(MainAction.ShareClipboard(guid))
         ServerMenuAction.ShareFullContent -> onAction(MainAction.ShareFullContent(guid))
         ServerMenuAction.Edit -> onAction(MainAction.EditServer(guid, profile))
+        // Move/clone need a target group the caller picks in a follow-up dialog.
+        ServerMenuAction.MoveToGroup -> onPickTargetGroup(guid, false)
+        ServerMenuAction.CloneToGroup -> onPickTargetGroup(guid, true)
         ServerMenuAction.Delete -> onRemove(guid, profile.remarks)
     }
 }

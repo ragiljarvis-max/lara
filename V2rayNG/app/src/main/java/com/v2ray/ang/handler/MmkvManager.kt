@@ -1,4 +1,4 @@
-package com.v2ray.ang.handler
+package net.ragiljarvis.lara.handler
 
 import android.content.Context
 import android.util.Log
@@ -12,22 +12,22 @@ import com.tencent.mmkv.MMKV
 import com.tencent.mmkv.MMKVHandler
 import com.tencent.mmkv.MMKVLogLevel
 import com.tencent.mmkv.MMKVRecoverStrategic
-import com.v2ray.ang.AppConfig.DEFAULT_SUBSCRIPTION_ID
-import com.v2ray.ang.AppConfig.PREF_IS_BOOTED
-import com.v2ray.ang.AppConfig.PREF_ROUTING_RULESET
-import com.v2ray.ang.AppConfig.TAG
-import com.v2ray.ang.BuildConfig
-import com.v2ray.ang.dto.entities.AssetUrlCache
-import com.v2ray.ang.dto.entities.AssetUrlItem
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.dto.entities.RulesetItem
-import com.v2ray.ang.dto.entities.ServerAffiliationInfo
-import com.v2ray.ang.dto.entities.SubscriptionCache
-import com.v2ray.ang.dto.entities.SubscriptionItem
-import com.v2ray.ang.dto.entities.WebDavConfig
-import com.v2ray.ang.extension.moveGuid
-import com.v2ray.ang.util.JsonUtil
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.AppConfig.DEFAULT_SUBSCRIPTION_ID
+import net.ragiljarvis.lara.AppConfig.PREF_IS_BOOTED
+import net.ragiljarvis.lara.AppConfig.PREF_ROUTING_RULESET
+import net.ragiljarvis.lara.AppConfig.TAG
+import net.ragiljarvis.lara.BuildConfig
+import net.ragiljarvis.lara.dto.entities.AssetUrlCache
+import net.ragiljarvis.lara.dto.entities.AssetUrlItem
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.dto.entities.RulesetItem
+import net.ragiljarvis.lara.dto.entities.ServerAffiliationInfo
+import net.ragiljarvis.lara.dto.entities.SubscriptionCache
+import net.ragiljarvis.lara.dto.entities.SubscriptionItem
+import net.ragiljarvis.lara.dto.entities.WebDavConfig
+import net.ragiljarvis.lara.extension.moveGuid
+import net.ragiljarvis.lara.util.JsonUtil
+import net.ragiljarvis.lara.util.Utils
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -413,12 +413,30 @@ object MmkvManager {
         serverList.remove(guid)
         encodeServerList(serverList, subId)
 
+        // Drop the reference from any user group that still points at this server.
+        removeServerFromAllUserGroups(guid)
+
         // Clean up storage
         if (getSelectServer() == guid) {
             mainStorage.remove(KEY_SELECTED_SERVER)
         }
         profileFullStorage.remove(guid)
         serverAffStorage.remove(guid)
+    }
+
+    /** True when [groupId] is a user-defined group rather than a subscription id. */
+    fun isUserGroup(groupId: String): Boolean {
+        if (groupId.isEmpty()) return false
+        return groupId in decodeUserGroups()
+    }
+
+    /**
+     * Resolves the subscription a profile operation should target. A user group only holds
+     * references, so creating or importing into one lands in the default subscription; the profile
+     * still shows up in the group because the group index is updated separately.
+     */
+    fun resolveSubscriptionIdForGroup(groupId: String): String {
+        return if (isUserGroup(groupId)) DEFAULT_SUBSCRIPTION_ID else getSubscriptionId(groupId)
     }
 
     /**
@@ -627,6 +645,184 @@ object MmkvManager {
         } finally {
             mainStorage.unlock()
         }
+    }
+
+    //endregion
+
+    //region User-defined groups
+
+    /**
+     * User groups are containers of server *references*: [KEY_USER_GROUP_SERVERS_PREFIX] keys hold
+     * server guids only, so the same key space as subscription indexes can be reused and the
+     * existing decode/move helpers keep working for a group id.
+     */
+    private fun userGroupPrefKey(groupId: String): String = "$PREF_USER_GROUP_PREFIX$groupId"
+
+    private fun userGroupServersKey(groupId: String): String = "$KEY_USER_GROUP_SERVERS_PREFIX$groupId"
+
+    private class UserGroupPref {
+        var name: String = ""
+        var parentId: String = ""
+        var collapsed: Boolean = true
+    }
+
+    private fun decodeUserGroupPref(groupId: String): UserGroupPref {
+        val json = mainStorage.decodeString(userGroupPrefKey(groupId))
+        val pref = if (json.isNullOrBlank()) UserGroupPref() else
+            JsonUtil.fromJsonSafe(json, UserGroupPref::class.java) ?: UserGroupPref()
+        if (pref.name.isBlank()) pref.name = groupId
+        return pref
+    }
+
+    private fun encodeUserGroupPref(groupId: String, pref: UserGroupPref) {
+        mainStorage.encode(userGroupPrefKey(groupId), JsonUtil.toJson(pref))
+    }
+
+    /** Ordered registry of user group ids. */
+    fun decodeUserGroups(): List<String> {
+        val json = mainStorage.decodeString(KEY_USER_GROUPS)
+        if (json.isNullOrBlank()) return emptyList()
+        return JsonUtil.fromJsonSafe(json, Array<String>::class.java)?.distinct()?.toList() ?: emptyList()
+    }
+
+    fun encodeUserGroups(groups: List<String>) {
+        mainStorage.encode(KEY_USER_GROUPS, JsonUtil.toJson(groups.distinct()))
+    }
+
+    fun decodeUserGroupName(groupId: String): String = decodeUserGroupPref(groupId).name
+
+    fun decodeUserGroupParent(groupId: String): String = decodeUserGroupPref(groupId).parentId
+
+    fun createUserGroup(name: String, parentId: String): String {
+        val groupId = Utils.getUuid()
+        withProfileIndexLock {
+            val registry = decodeUserGroups()
+            val pref = UserGroupPref().apply {
+                this.name = name.ifBlank { groupId }
+                this.parentId = parentId.takeIf { it in registry } ?: ""
+            }
+            encodeUserGroupPref(groupId, pref)
+            persistServerList(mutableListOf(), groupId)
+            encodeUserGroups(registry + groupId)
+        }
+        return groupId
+    }
+
+    fun renameUserGroup(groupId: String, name: String) {
+        if (groupId.isBlank() || name.isBlank()) return
+        withProfileIndexLock {
+            if (groupId !in decodeUserGroups()) return@withProfileIndexLock
+            val pref = decodeUserGroupPref(groupId)
+            pref.name = name
+            encodeUserGroupPref(groupId, pref)
+        }
+    }
+
+    /** Moves a group under another parent; a missing or cyclic parent demotes the group to root. */
+    fun setUserGroupParent(groupId: String, parentId: String) {
+        if (groupId.isBlank()) return
+        withProfileIndexLock {
+            val registry = decodeUserGroups()
+            if (groupId !in registry) return@withProfileIndexLock
+            val pref = decodeUserGroupPref(groupId)
+            pref.parentId = if (isUserGroupAncestor(groupId, parentId, registry)) "" else parentId
+            encodeUserGroupPref(groupId, pref)
+        }
+    }
+
+    /** True when [ancestorId] sits anywhere on the parent chain of [groupId]. */
+    private fun isUserGroupAncestor(ancestorId: String, groupId: String, registry: List<String>): Boolean {
+        var current = groupId
+        val seen = HashSet<String>()
+        while (current.isNotEmpty() && seen.add(current)) {
+            if (current == ancestorId) return true
+            if (current !in registry) return false
+            current = decodeUserGroupPref(current).parentId
+        }
+        return false
+    }
+
+    fun decodeUserGroupCollapsed(groupId: String): Boolean = decodeUserGroupPref(groupId).collapsed
+
+    fun encodeUserGroupCollapsed(groupId: String, collapsed: Boolean) {
+        if (groupId.isBlank()) return
+        withProfileIndexLock {
+            if (groupId !in decodeUserGroups()) return@withProfileIndexLock
+            val pref = decodeUserGroupPref(groupId)
+            pref.collapsed = collapsed
+            encodeUserGroupPref(groupId, pref)
+        }
+    }
+
+    /**
+     * Deletes a group and its membership index only. Referenced servers keep their payloads and
+     * stay in their owning subscription; orphaned child groups are promoted to root.
+     */
+    fun deleteUserGroup(groupId: String) {
+        if (groupId.isBlank()) return
+        withProfileIndexLock {
+            val registry = decodeUserGroups()
+            if (groupId !in registry) return@withProfileIndexLock
+            val parentId = decodeUserGroupPref(groupId).parentId
+            registry.filter { it != groupId }.forEach { other ->
+                val otherPref = decodeUserGroupPref(other)
+                if (otherPref.parentId == groupId) {
+                    otherPref.parentId = parentId
+                    encodeUserGroupPref(other, otherPref)
+                }
+            }
+            encodeUserGroups(registry.filter { it != groupId })
+            mainStorage.remove(userGroupPrefKey(groupId))
+            mainStorage.remove(userGroupServersKey(groupId))
+        }
+    }
+
+    /** Server guids referenced by a user group, in group order. */
+    fun decodeUserGroupServers(groupId: String): MutableList<String> = decodeServerList(groupId)
+
+    fun encodeUserGroupServers(groupId: String, guids: List<String>) {
+        encodeServerList(guids.toMutableList(), groupId)
+    }
+
+    /** Appends a server reference to a group without touching the server's owning subscription. */
+    fun addServerToUserGroup(groupId: String, guid: String): Boolean {
+        if (groupId.isBlank() || guid.isBlank()) return false
+        return withProfileIndexLock {
+            val members = decodeUserGroupServers(groupId)
+            if (!members.add(guid)) return@withProfileIndexLock false
+            persistServerList(members, groupId)
+        }
+    }
+
+    fun removeServerFromUserGroup(groupId: String, guid: String) {
+        if (groupId.isBlank() || guid.isBlank()) return
+        withProfileIndexLock {
+            val members = decodeUserGroupServers(groupId)
+            if (members.remove(guid)) {
+                persistServerList(members, groupId)
+            }
+        }
+    }
+
+    /** Drops a deleted server from every user group that still references it. */
+    private fun removeServerFromAllUserGroups(guid: String) {
+        decodeUserGroups().forEach { groupId ->
+            removeServerFromUserGroup(groupId, guid)
+        }
+    }
+
+    /**
+     * Duplicates a profile payload under a brand new guid with no owning subscription and files it
+     * into [groupId]. Returns the new guid, or null when the source does not exist.
+     */
+    fun cloneServerToUserGroup(sourceGuid: String, groupId: String): String? {
+        if (sourceGuid.isBlank() || groupId.isBlank()) return null
+        val source = decodeServerConfig(sourceGuid) ?: return null
+        // encodeServerConfig mints a fresh guid, keeps the clone payload and publishes it in the
+        // default subscription index; the clone carries no subscriptionId of its own.
+        val guid = encodeServerConfig("", source.copy(subscriptionId = ""))
+        addServerToUserGroup(groupId, guid)
+        return guid
     }
 
     //endregion

@@ -1,4 +1,4 @@
-package com.v2ray.ang.service
+package net.ragiljarvis.lara.service
 
 import android.app.PendingIntent
 import android.app.Service
@@ -6,20 +6,20 @@ import android.content.Context
 import android.content.Intent
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.R
-import com.v2ray.ang.core.CoreNativeManager
-import com.v2ray.ang.dto.RealPingEvent
-import com.v2ray.ang.dto.RealPingResult
-import com.v2ray.ang.dto.TestServiceMessage
-import com.v2ray.ang.enums.NotificationChannelType
-import com.v2ray.ang.extension.serializable
-import com.v2ray.ang.handler.AngConfigManager
-import com.v2ray.ang.handler.AppLocaleManager
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.helper.MessageHelper
-import com.v2ray.ang.helper.NotificationHelper
-import com.v2ray.ang.util.LogUtil
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.core.CoreNativeManager
+import net.ragiljarvis.lara.dto.RealPingEvent
+import net.ragiljarvis.lara.dto.RealPingResult
+import net.ragiljarvis.lara.dto.TestServiceMessage
+import net.ragiljarvis.lara.enums.NotificationChannelType
+import net.ragiljarvis.lara.extension.serializable
+import net.ragiljarvis.lara.handler.AngConfigManager
+import net.ragiljarvis.lara.handler.AppLocaleManager
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.helper.MessageHelper
+import net.ragiljarvis.lara.helper.NotificationHelper
+import net.ragiljarvis.lara.util.LogUtil
 import java.util.concurrent.ConcurrentHashMap
 
 class CoreTestService : Service() {

@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.mobile
+package net.ragiljarvis.lara.ui.mobile
 
 import android.os.Bundle
 import androidx.activity.viewModels
@@ -21,16 +21,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
-import com.v2ray.ang.ui.mobile.compose.SettingsMenuItem
-import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
-import com.v2ray.ang.ui.mobile.compose.VersionInfoBlock
-import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
-import com.v2ray.ang.util.Utils
-import com.v2ray.ang.vm.CheckUpdateViewModel
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.ui.mobile.base.BaseComponentActivity
+import net.ragiljarvis.lara.ui.mobile.compose.AppTopBar
+import net.ragiljarvis.lara.ui.mobile.compose.NavigationBarsSpacer
+import net.ragiljarvis.lara.ui.mobile.compose.SettingsMenuItem
+import net.ragiljarvis.lara.ui.mobile.compose.SettingsSwitchItem
+import net.ragiljarvis.lara.ui.mobile.compose.VersionInfoBlock
+import net.ragiljarvis.lara.ui.mobile.compose.verticalScrollbar
+import net.ragiljarvis.lara.util.Utils
+import net.ragiljarvis.lara.vm.CheckUpdateViewModel
 
 class CheckUpdateActivity : BaseComponentActivity() {
 

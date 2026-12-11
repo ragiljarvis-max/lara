@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui
+package net.ragiljarvis.lara.ui
 
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.BinaryBitmap
@@ -6,7 +6,7 @@ import com.google.zxing.DecodeHintType
 import com.google.zxing.MultiFormatReader
 import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.qrcode.QRCodeWriter
-import com.v2ray.ang.ui.mobile.createYPlaneLuminanceSource
+import net.ragiljarvis.lara.ui.mobile.createYPlaneLuminanceSource
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import java.nio.ByteBuffer

@@ -1,15 +1,15 @@
-package com.v2ray.ang.service
+package net.ragiljarvis.lara.service
 
 import android.content.Context
-import com.v2ray.ang.core.CoreConfigManager
-import com.v2ray.ang.core.CoreNativeManager
-import com.v2ray.ang.dto.RealPingEvent
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.extension.isComplexType
-import com.v2ray.ang.extension.isNotNullEmpty
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.SettingsManager
-import com.v2ray.ang.handler.SpeedtestManager
+import net.ragiljarvis.lara.core.CoreConfigManager
+import net.ragiljarvis.lara.core.CoreNativeManager
+import net.ragiljarvis.lara.dto.RealPingEvent
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.extension.isComplexType
+import net.ragiljarvis.lara.extension.isNotNullEmpty
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.SettingsManager
+import net.ragiljarvis.lara.handler.SpeedtestManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope

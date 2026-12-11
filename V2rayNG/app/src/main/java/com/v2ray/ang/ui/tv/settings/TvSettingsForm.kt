@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.settings
+package net.ragiljarvis.lara.ui.tv.settings
 
 import android.os.Build
 import androidx.compose.runtime.Composable
@@ -10,17 +10,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.AppConfig.VPN
-import com.v2ray.ang.R
-import com.v2ray.ang.handler.AppLocaleManager
-import com.v2ray.ang.handler.MmkvManager
-import com.v2ray.ang.handler.MmkvManager.rememberMmkvBool
-import com.v2ray.ang.handler.MmkvManager.rememberMmkvString
-import com.v2ray.ang.handler.SettingsChangeManager
-import com.v2ray.ang.root.RootManager
-import com.v2ray.ang.ui.mobile.compose.ThemeManager
-import com.v2ray.ang.vm.SettingsViewModel
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.AppConfig.VPN
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.handler.MmkvManager
+import net.ragiljarvis.lara.handler.MmkvManager.rememberMmkvBool
+import net.ragiljarvis.lara.handler.MmkvManager.rememberMmkvString
+import net.ragiljarvis.lara.handler.SettingsChangeManager
+import net.ragiljarvis.lara.root.RootManager
+import net.ragiljarvis.lara.ui.mobile.compose.ThemeManager
+import net.ragiljarvis.lara.vm.SettingsViewModel
 
 @Composable
 internal fun TvSettingsRows.TvSettingsForm(
@@ -81,11 +80,6 @@ internal fun TvSettingsRows.TvSettingsForm(
     var confirmRemove by rememberMmkvBool(AppConfig.PREF_CONFIRM_REMOVE, false)
     var doubleColumnDisplay by rememberMmkvBool(AppConfig.PREF_DOUBLE_COLUMN_DISPLAY, false)
     var groupAllDisplay by rememberMmkvBool(AppConfig.PREF_GROUP_ALL_DISPLAY, false)
-    var language by remember {
-        mutableStateOf(
-            MmkvManager.decodeSettingsString(AppConfig.PREF_LANGUAGE, "auto") ?: "auto"
-        )
-    }
     var uiModeNight by rememberMmkvString(AppConfig.PREF_UI_MODE_NIGHT, "0")
     var dynamicColor by rememberMmkvBool(AppConfig.PREF_DYNAMIC_COLOR, true)
 
@@ -121,8 +115,6 @@ internal fun TvSettingsRows.TvSettingsForm(
         }
     }
 
-    val languageEntries = stringArrayResource(R.array.language_select).toList()
-    val languageValues = stringArrayResource(R.array.language_select_value).toList()
     val uiModeNightEntries = stringArrayResource(R.array.ui_mode_night).toList()
     val uiModeNightValues = stringArrayResource(R.array.ui_mode_night_value).toList()
     val bypassLanEntries = stringArrayResource(R.array.vpn_bypass_lan).toList()
@@ -182,16 +174,6 @@ internal fun TvSettingsRows.TvSettingsForm(
             onCheckedChange = {
                 dynamicColor = it
                 ThemeManager.setDynamicColorEnabled(it)
-            }
-        )
-        ListRow(
-            titleRes = R.string.title_language,
-            entries = languageEntries,
-            values = languageValues,
-            selectedValue = language,
-            onSelected = {
-                language = it
-                AppLocaleManager.setApplicationLanguage(it)
             }
         )
         ListRow(

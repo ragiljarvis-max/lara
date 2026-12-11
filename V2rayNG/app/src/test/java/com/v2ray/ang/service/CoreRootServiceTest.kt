@@ -1,4 +1,4 @@
-package com.v2ray.ang.service
+package net.ragiljarvis.lara.service
 
 import android.app.Service
 import kotlinx.coroutines.Dispatchers

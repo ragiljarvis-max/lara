@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.subscription
+package net.ragiljarvis.lara.ui.tv.subscription
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -39,24 +39,24 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.v2ray.ang.R
-import com.v2ray.ang.dto.entities.SubscriptionCache
-import com.v2ray.ang.ui.tv.compose.DpadReorderItem
-import com.v2ray.ang.ui.tv.compose.TvActionDialog
-import com.v2ray.ang.ui.tv.compose.TvDeleteConfirmDialog
-import com.v2ray.ang.ui.tv.compose.TvIconButton
-import com.v2ray.ang.ui.tv.compose.TvQRCodeDialog
-import com.v2ray.ang.ui.tv.compose.dpadOrderedFocusNavigation
-import com.v2ray.ang.ui.tv.compose.dpadTopBarFocusNavigation
-import com.v2ray.ang.ui.tv.compose.dpadVerticalFocusNavigation
-import com.v2ray.ang.ui.tv.compose.focusAfterRemoval
-import com.v2ray.ang.ui.tv.compose.keepDpadReorderItemVisible
-import com.v2ray.ang.ui.tv.compose.rememberDpadFocusTargets
-import com.v2ray.ang.ui.tv.compose.rememberLazyDpadFocus
-import com.v2ray.ang.ui.tv.compose.rememberSyncedDpadReorderState
-import com.v2ray.ang.ui.tv.compose.requestFocusWhenReady
-import com.v2ray.ang.ui.tv.compose.verticalDpadReorderTarget
-import com.v2ray.ang.vm.SubscriptionsViewModel
+import net.ragiljarvis.lara.R
+import net.ragiljarvis.lara.dto.entities.SubscriptionCache
+import net.ragiljarvis.lara.ui.tv.compose.DpadReorderItem
+import net.ragiljarvis.lara.ui.tv.compose.TvActionDialog
+import net.ragiljarvis.lara.ui.tv.compose.TvDeleteConfirmDialog
+import net.ragiljarvis.lara.ui.tv.compose.TvIconButton
+import net.ragiljarvis.lara.ui.tv.compose.TvQRCodeDialog
+import net.ragiljarvis.lara.ui.tv.compose.dpadOrderedFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.dpadTopBarFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.dpadVerticalFocusNavigation
+import net.ragiljarvis.lara.ui.tv.compose.focusAfterRemoval
+import net.ragiljarvis.lara.ui.tv.compose.keepDpadReorderItemVisible
+import net.ragiljarvis.lara.ui.tv.compose.rememberDpadFocusTargets
+import net.ragiljarvis.lara.ui.tv.compose.rememberLazyDpadFocus
+import net.ragiljarvis.lara.ui.tv.compose.rememberSyncedDpadReorderState
+import net.ragiljarvis.lara.ui.tv.compose.requestFocusWhenReady
+import net.ragiljarvis.lara.ui.tv.compose.verticalDpadReorderTarget
+import net.ragiljarvis.lara.vm.SubscriptionsViewModel
 import kotlinx.coroutines.launch
 
 internal enum class SubscriptionControl { Back, Add, Update, UpdateMore, Group, Refresh, Share, Edit, Delete, Enable }

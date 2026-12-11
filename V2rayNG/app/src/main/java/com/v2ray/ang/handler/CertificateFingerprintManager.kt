@@ -1,14 +1,14 @@
-package com.v2ray.ang.handler
+package net.ragiljarvis.lara.handler
 
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.dto.CertSha256Request
-import com.v2ray.ang.dto.CertSha256Result
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.util.HttpUtil
-import com.v2ray.ang.util.JsonUtil
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.dto.CertSha256Request
+import net.ragiljarvis.lara.dto.CertSha256Result
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.enums.EConfigType
+import net.ragiljarvis.lara.util.HttpUtil
+import net.ragiljarvis.lara.util.JsonUtil
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.util.Utils
 import libv2ray.Libv2ray
 
 object CertificateFingerprintManager {

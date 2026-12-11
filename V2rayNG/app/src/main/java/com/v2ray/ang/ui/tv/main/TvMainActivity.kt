@@ -1,4 +1,4 @@
-package com.v2ray.ang.ui.tv.main
+package net.ragiljarvis.lara.ui.tv.main
 
 import android.content.Intent
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -7,14 +7,14 @@ import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
-import com.v2ray.ang.ui.mobile.main.MainAction
-import com.v2ray.ang.ui.mobile.main.MainActivity
-import com.v2ray.ang.ui.mobile.main.component.MainDestination
-import com.v2ray.ang.ui.tv.assets.TvUserAssetActivity
-import com.v2ray.ang.ui.tv.settings.TvSettingsActivity
-import com.v2ray.ang.ui.tv.subscription.TvSubSettingActivity
-import com.v2ray.ang.vm.MainViewModel
-import com.v2ray.ang.ui.tv.routing.TvRoutingSettingActivity
+import net.ragiljarvis.lara.ui.mobile.main.MainAction
+import net.ragiljarvis.lara.ui.mobile.main.MainActivity
+import net.ragiljarvis.lara.ui.mobile.main.component.MainDestination
+import net.ragiljarvis.lara.ui.tv.assets.TvUserAssetActivity
+import net.ragiljarvis.lara.ui.tv.settings.TvSettingsActivity
+import net.ragiljarvis.lara.ui.tv.subscription.TvSubSettingActivity
+import net.ragiljarvis.lara.vm.MainViewModel
+import net.ragiljarvis.lara.ui.tv.routing.TvRoutingSettingActivity
 import kotlin.math.roundToInt
 
 /** Owns only the TV presentation; activity results and actions are shared with the phone. */

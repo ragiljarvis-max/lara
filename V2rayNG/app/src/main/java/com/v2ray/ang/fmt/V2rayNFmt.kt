@@ -1,12 +1,12 @@
-package com.v2ray.ang.fmt
+package net.ragiljarvis.lara.fmt
 
-import com.v2ray.ang.AppConfig
-import com.v2ray.ang.dto.V2rayNShareItem
-import com.v2ray.ang.dto.entities.ProfileItem
-import com.v2ray.ang.extension.isNotNullEmpty
-import com.v2ray.ang.util.JsonUtil
-import com.v2ray.ang.util.LogUtil
-import com.v2ray.ang.util.Utils
+import net.ragiljarvis.lara.AppConfig
+import net.ragiljarvis.lara.dto.V2rayNShareItem
+import net.ragiljarvis.lara.dto.entities.ProfileItem
+import net.ragiljarvis.lara.extension.isNotNullEmpty
+import net.ragiljarvis.lara.util.JsonUtil
+import net.ragiljarvis.lara.util.LogUtil
+import net.ragiljarvis.lara.util.Utils
 
 object V2rayNFmt : FmtBase() {
     /**
